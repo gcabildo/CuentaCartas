@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Frame
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiApp2.Controls.CardView"
+    BackgroundColor="White"
+    BorderColor="#333"
+    CornerRadius="10"
+    Padding="2"
+    WidthRequest="50"
+    HeightRequest="70"
+    HasShadow="False"
+    Margin="1"
+    >
+    <!-- Imagen de fondo -->
+    <Grid>
+        <Image
+        Source="fondocarta.png"
+        Aspect="Fill"
+        Opacity=".50" />
+
+        <Grid>
+
+            <!-- Número / símbolo de la carta -->
+        <Label
+        x:Name="lblNumero"
+        FontSize="12"
+        FontAttributes="Bold"
+        HorizontalOptions="Start"
+        VerticalOptions="Start"
+        Margin="4"
+        TextColor="Red"/>
+
+            <!-- Flechas / botones -->
+            <StackLayout
+        Orientation="Vertical"
+        HorizontalOptions="End"
+        VerticalOptions="Center"
+        Spacing="4">
+
+                <!--<ImageButton
+            x:Name="botonIncrementar"
+            Source="trianguloarriba.png"
+            WidthRequest="30" HeightRequest="30"
+            BackgroundColor="Transparent"
+            Clicked="OnIncrementar" />
+
+                <ImageButton
+            x:Name="botonDecrementar"
+            Source="trianguloabajo.png"
+            WidthRequest="30" HeightRequest="30"
+            BackgroundColor="Transparent"
+            Clicked="OnDecrementar" />-->
+
+            </StackLayout>
+
+            <!-- Contador -->
+            <Label
+        x:Name="lblContador"
+        FontSize="15"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"
+        Text="0"
+        TextColor="Black"/>
+
+        </Grid>
+    </Grid>
+    
+</Frame>

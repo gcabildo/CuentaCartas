@@ -1,0 +1,40 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:MauiApp2.Controls"
+             x:Class="MauiApp2.MainPage">
+
+    <Grid>
+        <Image
+        Source="fondomesa.png"
+        Aspect="AspectFill"
+        Opacity=".70" />
+        
+        <VerticalStackLayout>
+            <ScrollView>
+                <FlexLayout
+                Direction="Row"
+                Wrap="Wrap"
+                AlignItems="Start"
+                JustifyContent="Center"
+                Padding="0">
+
+                        <controls:CardView Numero="A"/>
+                        <controls:CardView Numero="2"/>
+                        <controls:CardView Numero="3"/>
+                        <controls:CardView Numero="4"/>
+                        <controls:CardView Numero="5"/>
+                        <controls:CardView Numero="6"/>
+                        <controls:CardView Numero="7"/>
+                        <controls:CardView Numero="8"/>
+                        <controls:CardView Numero="9"/>
+                        <controls:CardView Numero="10"/>
+                        <controls:CardView Numero="J"/>
+                        <controls:CardView Numero="Q"/>
+                        <controls:CardView Numero="K"/>
+
+                    </FlexLayout>
+                </ScrollView>
+            </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>
