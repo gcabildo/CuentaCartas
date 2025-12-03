@@ -12,29 +12,40 @@
         <VerticalStackLayout>
             <ScrollView>
                 <FlexLayout
+                x:Name="FlexLayoutContainer"
                 Direction="Row"
                 Wrap="Wrap"
                 AlignItems="Start"
                 JustifyContent="Center"
                 Padding="0">
 
-                        <controls:CardView Numero="A"/>
-                        <controls:CardView Numero="2"/>
-                        <controls:CardView Numero="3"/>
-                        <controls:CardView Numero="4"/>
-                        <controls:CardView Numero="5"/>
-                        <controls:CardView Numero="6"/>
-                        <controls:CardView Numero="7"/>
-                        <controls:CardView Numero="8"/>
-                        <controls:CardView Numero="9"/>
-                        <controls:CardView Numero="10"/>
-                        <controls:CardView Numero="J"/>
-                        <controls:CardView Numero="Q"/>
-                        <controls:CardView Numero="K"/>
+                    <controls:CardView Numero="A"/>
+                    <controls:CardView Numero="2"/>
+                    <controls:CardView Numero="3"/>
+                    <controls:CardView Numero="4"/>
+                    <controls:CardView Numero="5"/>
+                    <controls:CardView Numero="6"/>
+                    <controls:CardView Numero="7"/>
+                    <controls:CardView Numero="8"/>
+                    <controls:CardView Numero="9"/>
+                    <controls:CardView Numero="10"/>
+                    <controls:CardView Numero="J"/>
+                    <controls:CardView Numero="Q"/>
+                    <controls:CardView Numero="K"/>
 
-                    </FlexLayout>
+                </FlexLayout>
                 </ScrollView>
             </VerticalStackLayout>
 
+        <Label x:Name="lblFeedback"
+           Text="+1"
+           TextColor="Lime"
+           FontSize="70"
+           Opacity="0"
+           HorizontalOptions="Center"
+           VerticalOptions="Center"
+           TranslationY="20"
+           ZIndex="10" />
+        
     </Grid>
 </ContentPage>

@@ -1,4 +1,6 @@
 ﻿
+using MauiApp2.Controls;
+
 namespace MauiApp2
 {
     public partial class MainPage : ContentPage
@@ -9,53 +11,65 @@ namespace MauiApp2
         public MainPage()
         {
             InitializeComponent();
+
+            foreach (var child in FlexLayoutContainer.Children)
+            {
+                if (child is CardView card)
+                {
+                    card.EventoDeConteo += async (delta) =>
+                    {
+                        await MostrarFeedbackAsync(delta);
+                    };
+                }
+            }
+
         }
 
 
-        private async void SumaCarta(object sender, EventArgs e)
+        private async Task MostrarFeedbackAsync(int conteo)
         {
-            await((ImageButton)sender).ScaleTo(0.9, 80);
-            await((ImageButton)sender).ScaleTo(1.0, 80);
-            //var boton = (Button)sender;
+            string anuncio = "";
+            Color? colorTexto = Colors.Gray;
+            if (conteo > 0)
+            {
+                anuncio = "+ 1";
+                colorTexto = Colors.Green;
+            }
+            else
+            {
+                anuncio = "- 1";
+                colorTexto = Colors.Red;
+            }
+            
+            lblFeedback.Text = anuncio;
 
-            //var valorGuardado = (int)Preferences.Get(boton.StyleId, 0);
-            //valorGuardado++;
+            // Estado inicial
+            lblFeedback.Opacity = 0;
+            lblFeedback.TranslationY = 20;
+            lblFeedback.TextColor = colorTexto;
 
-            //Preferences.Set(boton.StyleId, valorGuardado);
 
-            //boton.Text = valorGuardado.ToString();
 
+            // Animación de entrada
+            await Task.WhenAll(
+                lblFeedback.FadeTo(1, 150),     // aparece
+                lblFeedback.TranslateTo(0, -20, 150) // sube
+            );
+
+            // Pequeña pausa visible
+            await Task.Delay(200);
+
+            // Animación de salida
+            await Task.WhenAll(
+                lblFeedback.FadeTo(0, 250),
+                lblFeedback.TranslateTo(0, -40, 250)
+            );
         }
 
-        private async void RestarCarta(object sender, EventArgs e)
-        {
-            await ((ImageButton)sender).ScaleTo(0.9, 80);
-            await ((ImageButton)sender).ScaleTo(1.0, 80);
-            //var boton = (Button)sender;
-
-            //var valorGuardado = (int)Preferences.Get(boton.StyleId, 0);
-            //valorGuardado++;
-
-            //Preferences.Set(boton.StyleId, valorGuardado);
-
-            //boton.Text = valorGuardado.ToString();
-
-        }
-
-        //private void BorraCartasContadas()
-        //{
-        //    Preferences.Clear();
-        //    LimpiaConteoEnPantalla();
-
-        //}
-
-        //private void LimpiaConteoEnPantalla()
-        //{
-        //}
 
 
     }
-        
+
 }
 
 

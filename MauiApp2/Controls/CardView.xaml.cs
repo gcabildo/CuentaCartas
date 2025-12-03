@@ -3,6 +3,7 @@
 public partial class CardView : Frame
 {
     private int contador = 0;
+    public event Action<int>? EventoDeConteo;
 
     public static readonly BindableProperty NumeroProperty =
         BindableProperty.Create(nameof(Numero), typeof(string), typeof(CardView), "", propertyChanged: OnNumeroChanged);
@@ -29,34 +30,33 @@ public partial class CardView : Frame
         InitializeComponent();
     }
 
-    private async void OnIncrementar(object sender, EventArgs e)
+    private void SumarCarta(object sender, TappedEventArgs e)
     {
-        await((ImageButton)sender).ScaleTo(0.9, 50);
-        await((ImageButton)sender).ScaleTo(1.0, 50);
-
         contador = (int)Preferences.Get(IdControl, 0);
         if (contador < 49)
         {
             contador++;
+            Preferences.Set(IdControl, contador);
+
+            lblContador.Text = contador.ToString();
+            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(50));
+            EventoDeConteo?.Invoke(1);
         }
-        Preferences.Set(IdControl, contador);
-        
-        lblContador.Text = contador.ToString();
     }
 
-    private async void OnDecrementar(object sender, EventArgs e)
+    private void RestarCarta(object sender, TappedEventArgs e)
     {
-        await ((ImageButton)sender).ScaleTo(0.9, 80);
-        await ((ImageButton)sender).ScaleTo(1.0, 80);
-
         contador = (int)Preferences.Get(IdControl, 0);
         if(contador > 0)
         {
             contador--;
+
+            Preferences.Set(IdControl, contador);
+
+            lblContador.Text = contador.ToString();
+            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(200));
+            EventoDeConteo?.Invoke(-1);
         }
-
-        Preferences.Set(IdControl, contador);
-
-        lblContador.Text = contador.ToString();
     }
+
 }

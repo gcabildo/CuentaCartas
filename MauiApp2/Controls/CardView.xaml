@@ -12,12 +12,25 @@
     HasShadow="False"
     Margin="1"
     >
+    <Frame.GestureRecognizers>
+        <TapGestureRecognizer
+            NumberOfTapsRequired="1"
+            Tapped="SumarCarta" />
+
+        <TapGestureRecognizer
+            NumberOfTapsRequired="2"
+            Tapped="RestarCarta" />
+
+        
+    </Frame.GestureRecognizers>
+    
     <!-- Imagen de fondo -->
     <Grid>
         <Image
         Source="fondocarta.png"
         Aspect="Fill"
-        Opacity=".50" />
+        Opacity=".50" 
+            />
 
         <Grid>
 
@@ -43,14 +56,14 @@
             Source="trianguloarriba.png"
             WidthRequest="30" HeightRequest="30"
             BackgroundColor="Transparent"
-            Clicked="OnIncrementar" />
+            Clicked="SumarCarta" />
 
                 <ImageButton
             x:Name="botonDecrementar"
             Source="trianguloabajo.png"
             WidthRequest="30" HeightRequest="30"
             BackgroundColor="Transparent"
-            Clicked="OnDecrementar" />-->
+            Clicked="RestarCarta" />-->
 
             </StackLayout>
 
