@@ -30,31 +30,38 @@ public partial class CardView : Frame
         InitializeComponent();
     }
 
-    private void SumarCarta(object sender, TappedEventArgs e)
+    private async void SumarCarta(object sender, TappedEventArgs e)
     {
         contador = (int)Preferences.Get(IdControl, 0);
-        if (contador < 49)
+        if (contador < 9)
         {
             contador++;
             Preferences.Set(IdControl, contador);
-
+            
             lblContador.Text = contador.ToString();
             Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(50));
+
+            await((Frame)sender).ScaleTo(0.9, 50);
+            await((Frame)sender).ScaleTo(1.0, 50);
+
             EventoDeConteo?.Invoke(1);
         }
     }
 
-    private void RestarCarta(object sender, TappedEventArgs e)
+    private async void RestarCarta(object sender, TappedEventArgs e)
     {
         contador = (int)Preferences.Get(IdControl, 0);
         if(contador > 0)
         {
             contador--;
-
             Preferences.Set(IdControl, contador);
 
             lblContador.Text = contador.ToString();
             Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(200));
+
+            await((Frame)sender).ScaleTo(0.9, 50);
+            await((Frame)sender).ScaleTo(1.0, 50);
+
             EventoDeConteo?.Invoke(-1);
         }
     }

@@ -51,20 +51,6 @@
         VerticalOptions="Center"
         Spacing="4">
 
-                <!--<ImageButton
-            x:Name="botonIncrementar"
-            Source="trianguloarriba.png"
-            WidthRequest="30" HeightRequest="30"
-            BackgroundColor="Transparent"
-            Clicked="SumarCarta" />
-
-                <ImageButton
-            x:Name="botonDecrementar"
-            Source="trianguloabajo.png"
-            WidthRequest="30" HeightRequest="30"
-            BackgroundColor="Transparent"
-            Clicked="RestarCarta" />-->
-
             </StackLayout>
 
             <!-- Contador -->

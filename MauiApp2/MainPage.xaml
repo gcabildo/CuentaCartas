@@ -19,19 +19,19 @@
                 JustifyContent="Center"
                 Padding="0">
 
-                    <controls:CardView Numero="A"/>
-                    <controls:CardView Numero="2"/>
-                    <controls:CardView Numero="3"/>
-                    <controls:CardView Numero="4"/>
-                    <controls:CardView Numero="5"/>
-                    <controls:CardView Numero="6"/>
-                    <controls:CardView Numero="7"/>
-                    <controls:CardView Numero="8"/>
-                    <controls:CardView Numero="9"/>
-                    <controls:CardView Numero="10"/>
-                    <controls:CardView Numero="J"/>
-                    <controls:CardView Numero="Q"/>
-                    <controls:CardView Numero="K"/>
+                    <controls:CardView Numero="A" x:Name="CartaA"/>
+                    <controls:CardView Numero="2" x:Name="Carta2"/>
+                    <controls:CardView Numero="3" x:Name="Carta3"/>
+                    <controls:CardView Numero="4" x:Name="Carta4"/>
+                    <controls:CardView Numero="5" x:Name="Carta5"/>
+                    <controls:CardView Numero="6" x:Name="Carta6"/>
+                    <controls:CardView Numero="7" x:Name="Carta7"/>
+                    <controls:CardView Numero="8" x:Name="Carta8"/>
+                    <controls:CardView Numero="9" x:Name="Carta9"/>
+                    <controls:CardView Numero="10" x:Name="Carta10"/>
+                    <controls:CardView Numero="J" x:Name="CartaJ"/>
+                    <controls:CardView Numero="Q" x:Name="CartaQ"/>
+                    <controls:CardView Numero="K" x:Name="CartaK"/>
 
                 </FlexLayout>
                 </ScrollView>
