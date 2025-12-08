@@ -75,8 +75,8 @@ public partial class CardView : Frame
     }
 
     private async void Animacion(object sender, TappedEventArgs e){
-        await((Frame)sender).ScaleTo(0.8, 10);
-        await((Frame)sender).ScaleTo(1.0, 50);
+        await((Frame)sender).ScaleTo(0.8, 10, Easing.CubicOut);
+        await((Frame)sender).ScaleTo(1.0, 50, Easing.CubicIn);
     }
 
 }
