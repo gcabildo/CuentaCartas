@@ -15,11 +15,11 @@
     <Frame.GestureRecognizers>
         <TapGestureRecognizer
             NumberOfTapsRequired="1"
-            Tapped="SumarCarta" />
+            Tapped="RestarCarta" />
 
         <TapGestureRecognizer
             NumberOfTapsRequired="2"
-            Tapped="RestarCarta" />
+            Tapped="SumarCarta" />
 
         
     </Frame.GestureRecognizers>

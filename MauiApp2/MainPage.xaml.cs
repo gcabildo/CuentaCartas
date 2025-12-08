@@ -1,52 +1,34 @@
 ﻿
 using Android.Telephony;
 using MauiApp2.Controls;
+using System.Linq;
+using static MauiApp2.Enumerables;
 
 namespace MauiApp2
 {
     public partial class MainPage : ContentPage
     {
+
         public MainPage()
         {
             InitializeComponent();
 
-            foreach (var child in FlexLayoutContainer.Children)
+
+            foreach (var itemArreglo in App.ArregloDeGuardado)
             {
-                if (child is CardView card)
-                {
-                    card.EventoDeConteo += async (delta) =>{ await MostrarFeedbackAsync(delta); };
-                }
+                var cartaNueva = new CardView();
+                string nombreCarta = itemArreglo.Key.Replace("_Carta", "");
+
+                cartaNueva.Numero = nombreCarta;
+                cartaNueva.EtiquetaContador = itemArreglo.Value.ToString();
+
+                //AsignoEvento de animación a cada carta
+                cartaNueva.EventoDeConteo += async (delta) => { await MostrarFeedbackAsync(delta); };
+
+                FlexLayoutContainer.Add(cartaNueva);
             }
 
         }
-
-
-        public void RecuperaEstado()
-        {
-
-            foreach (var itemGuardado in App.ArregloDeGuardado)
-            {
-
-            }
-
-            foreach (var child in FlexLayoutContainer.Children)
-            {
-                if (child is CardView card)
-                {
-                    card.EventoDeConteo += async (delta) =>
-                    {
-                        await MostrarFeedbackAsync(delta);
-                    };
-
-                    string nombre = card.StyleId;
-                    int valorGuardado = (int)Preferences.Get(nombre, 0);
-                    
-                    var lblNumero = (Label)card.FindByName("lblContador");
-                    lblNumero.Text = valorGuardado.ToString();
-                }
-            }
-        }
-
 
         private async Task MostrarFeedbackAsync(int conteo)
         {
@@ -71,7 +53,6 @@ namespace MauiApp2
             lblFeedback.TextColor = colorTexto;
 
 
-
             // Animación de entrada
             await Task.WhenAll(
                 lblFeedback.FadeTo(1, 150),     // aparece
@@ -88,7 +69,7 @@ namespace MauiApp2
             );
         }
 
-
+      
 
     }
 

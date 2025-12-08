@@ -8,6 +8,12 @@ public partial class CardView : Frame
     public static readonly BindableProperty NumeroProperty =
         BindableProperty.Create(nameof(Numero), typeof(string), typeof(CardView), "", propertyChanged: OnNumeroChanged);
 
+    public string EtiquetaContador
+    {
+        get => lblContador.Text;
+        set => lblContador.Text = value;
+    }
+
     public string Numero
     {
         get => (string)GetValue(NumeroProperty);
@@ -30,40 +36,43 @@ public partial class CardView : Frame
         InitializeComponent();
     }
 
-    private async void SumarCarta(object sender, TappedEventArgs e)
+    private void SumarCarta(object sender, TappedEventArgs e)
     {
-        contador = (int)Preferences.Get(IdControl, 0);
+        contador = Convert.ToInt32(EtiquetaContador);
         if (contador < 9)
         {
             contador++;
             Preferences.Set(IdControl, contador);
-            
-            lblContador.Text = contador.ToString();
-            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(50));
 
-            await((Frame)sender).ScaleTo(0.9, 50);
-            await((Frame)sender).ScaleTo(1.0, 50);
+            EtiquetaContador = contador.ToString();
+            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(90));
+
+            Animacion(sender, e);
 
             EventoDeConteo?.Invoke(1);
         }
     }
 
-    private async void RestarCarta(object sender, TappedEventArgs e)
+    private void RestarCarta(object sender, TappedEventArgs e)
     {
-        contador = (int)Preferences.Get(IdControl, 0);
-        if(contador > 0)
+        contador = Convert.ToInt32(EtiquetaContador);
+        if (contador > 0)
         {
             contador--;
             Preferences.Set(IdControl, contador);
 
-            lblContador.Text = contador.ToString();
+            EtiquetaContador = contador.ToString();
             Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(200));
 
-            await((Frame)sender).ScaleTo(0.9, 50);
-            await((Frame)sender).ScaleTo(1.0, 50);
+            Animacion(sender, e);
 
             EventoDeConteo?.Invoke(-1);
         }
+    }
+
+    private async void Animacion(object sender, TappedEventArgs e){
+        await((Frame)sender).ScaleTo(0.8, 10);
+        await((Frame)sender).ScaleTo(1.0, 50);
     }
 
 }
