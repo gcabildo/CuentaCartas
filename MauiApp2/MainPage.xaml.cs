@@ -21,6 +21,7 @@ namespace MauiApp2
 
                 cartaNueva.Numero = nombreCarta;
                 cartaNueva.EtiquetaContador = itemArreglo.Value.ToString();
+                cartaNueva.StyleId = itemArreglo.Key; // Asignar el identificador de la carta
 
                 //AsignoEvento de animación a cada carta
                 cartaNueva.EventoDeConteo += async (delta) => { await MostrarFeedbackAsync(delta); };

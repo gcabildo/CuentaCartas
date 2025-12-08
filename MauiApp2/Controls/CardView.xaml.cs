@@ -20,9 +20,9 @@ public partial class CardView : Frame
         set => SetValue(NumeroProperty, value);
     }
 
-    private string IdControl
+    private string IdentificadorControl
     {
-        get => this.Id.ToString();
+        get => this.StyleId;
     }
 
     private static void OnNumeroChanged(BindableObject bindable, object oldVal, object newVal)
@@ -39,13 +39,15 @@ public partial class CardView : Frame
     private void SumarCarta(object sender, TappedEventArgs e)
     {
         contador = Convert.ToInt32(EtiquetaContador);
-        if (contador < 9)
+        App.ArregloDeGuardado[IdentificadorControl] = contador;
+        if (contador <= App.CantidadTotalPorCarta)
         {
             contador++;
-            Preferences.Set(IdControl, contador);
+            App.ArregloDeGuardado[IdentificadorControl] = contador;
 
             EtiquetaContador = contador.ToString();
-            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(90));
+
+            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(200));
 
             Animacion(sender, e);
 
@@ -56,12 +58,14 @@ public partial class CardView : Frame
     private void RestarCarta(object sender, TappedEventArgs e)
     {
         contador = Convert.ToInt32(EtiquetaContador);
+        App.ArregloDeGuardado[IdentificadorControl] = contador;
         if (contador > 0)
         {
             contador--;
-            Preferences.Set(IdControl, contador);
+            App.ArregloDeGuardado[IdentificadorControl] = contador;
 
             EtiquetaContador = contador.ToString();
+            
             Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(200));
 
             Animacion(sender, e);

@@ -47,12 +47,12 @@ namespace MauiApp2
 
         protected override void OnSleep()
         {
-            foreach (var itemEnum in Enum.GetValues(typeof(CodigoCarta)))
+            foreach (var itemArreglo in ArregloDeGuardado)
             {
-                string llaveCarta = itemEnum.ToString() ?? "_Carta" + itemEnum;
-
-                Preferences.Set(llaveCarta, ArregloDeGuardado[llaveCarta]);
-
+                if(itemArreglo.Value != 12){
+                    Console.WriteLine($"Guardando {itemArreglo.Key} con valor {itemArreglo.Value}");
+                }
+                Preferences.Set(itemArreglo.Key, itemArreglo.Value);
             }
         }
 
