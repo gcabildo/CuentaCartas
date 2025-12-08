@@ -47,7 +47,7 @@ public partial class CardView : Frame
 
             EtiquetaContador = contador.ToString();
 
-            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(200));
+            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(150));
 
             Animacion(sender, e);
 
@@ -66,7 +66,7 @@ public partial class CardView : Frame
 
             EtiquetaContador = contador.ToString();
             
-            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(200));
+            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(50));
 
             Animacion(sender, e);
 
