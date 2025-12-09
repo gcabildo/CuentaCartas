@@ -58,6 +58,7 @@ namespace MauiApp2
                 cartaNueva.Numero = nombreCarta;
                 cartaNueva.EtiquetaContador = itemArreglo.Value.ToString();
                 cartaNueva.StyleId = itemArreglo.Key; // Asignar el identificador de la carta
+                cartaNueva.AutomationId = itemArreglo.Key;
 
                 //AsignoEvento de animación a cada carta
                 cartaNueva.EventoDeConteo += async (delta) => { await MostrarFeedbackAsync(delta); };
@@ -164,6 +165,44 @@ namespace MauiApp2
             return CartaSumaActivada;
         }
 
+        private void RepintaConteoEnTarjetas()
+        {
+            foreach (var itemArreglo in App.ArregloDeGuardado)
+            {
+                var tarjeta = (CardView)Contenedor_FlexLayout.Children.FirstOrDefault(c => c.AutomationId == itemArreglo.Key)!;
+
+                if(tarjeta == null)
+                {
+                    continue;
+                }
+
+                tarjeta.EtiquetaContador = itemArreglo.Value.ToString();
+            }
+        }
+
+        private void ReiniciarPreferenciasDeCartas()
+        {
+            App.ArregloDeGuardado = new Dictionary<string, int>();
+            foreach (var itemEnum in Enum.GetValues(typeof(CodigoCarta)))
+            {
+                // Crear la llave para Preferences
+                string llaveCarta = itemEnum.ToString() ?? "_Carta" + itemEnum;
+
+                // Guardar el valor en preferencias
+                Preferences.Set(llaveCarta, App.CantidadTotalPorCarta);
+
+                // Guardar en el diccionario
+                App.ArregloDeGuardado.Add(llaveCarta, App.CantidadTotalPorCarta);
+            }
+        }
+
+        private void AccionReinicarCuenta(object sender, EventArgs e)
+        {
+
+            ReiniciarPreferenciasDeCartas();
+            RepintaConteoEnTarjetas();
+
+        }
     }
 
 }

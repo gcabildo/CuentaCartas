@@ -3,37 +3,73 @@
              xmlns:controls="clr-namespace:MauiApp2.Controls"
              x:Class="MauiApp2.MainPage">
 
-    <Grid>
-        <Image
-        Source="fondomesa.png"
-        Aspect="AspectFill"
-        Opacity=".70" />
-        
-        <VerticalStackLayout>
-            <ScrollView>
-                <FlexLayout
-                x:Name="Contenedor_FlexLayout"
-                Direction="Row"
-                Wrap="Wrap"
-                AlignItems="Start"
-                JustifyContent="Center"
-                Padding="0">
-                    <!--Aqui van todas las cartas--> 
+    
+    
+    
+    <Grid RowDefinitions="25,*">
+        <Grid Grid.Row="0"
+              BackgroundColor="DarkRed"
+              ColumnDefinitions="Auto,*,Auto"
+              Padding="1"
+              >
+
+            <Button Grid.Column="0"
+                BackgroundColor="Transparent"
+                ImageSource="icono_reiniciar.svg"
+                HeightRequest="40"
+                WidthRequest="40"
+                Clicked="AccionReinicarCuenta"/>
+
+            <Label Grid.Column="1"
+               Text=""
+            x:Name="lblTituloCentral"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               TextColor="White" />
+
+            <Button Grid.Column="2"
+                BackgroundColor="Transparent"
+                ImageSource="icono_ajustes.svg"
+                />
 
 
-                </FlexLayout>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Image
+            Source="fondomesa.png"
+            Aspect="AspectFill"
+            Opacity=".70" />
+
+
+
+            <VerticalStackLayout>
+                <ScrollView>
+                    <FlexLayout
+        x:Name="Contenedor_FlexLayout"
+        Direction="Row"
+        Wrap="Wrap"
+        AlignItems="Start"
+        JustifyContent="Center"
+        Padding="0">
+                        <!--Aqui van todas las cartas-->
+
+
+                    </FlexLayout>
                 </ScrollView>
             </VerticalStackLayout>
 
-        <Label x:Name="lblFeedback"
-           Text="+1"
-           TextColor="Lime"
-           FontSize="70"
-           Opacity="0"
-           HorizontalOptions="Center"
-           VerticalOptions="Center"
-           ZIndex="10" />
-        
+            <Label x:Name="lblFeedback"
+   Text="+1"
+   TextColor="Lime"
+   FontSize="70"
+   Opacity="0"
+   HorizontalOptions="Center"
+   VerticalOptions="Center"
+   ZIndex="10" />
+
+
+        </Grid>
 
     </Grid>
 </ContentPage>
