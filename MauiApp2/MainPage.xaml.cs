@@ -27,24 +27,25 @@ namespace MauiApp2
 
             cartaNueva.Numero = "";
             cartaNueva.EtiquetaContador = "+ 1";
+            cartaNueva.StyleId = nombreCarta;
+            cartaNueva.AutomationId = nombreCarta;
             cartaNueva.LabelContador.TextColor = Colors.Green;
             cartaNueva.LabelContador.FontSize = 16;
             cartaNueva.LabelContador.FontFamily = "OpenSansBold";
             cartaNueva.GestureRecognizers.Clear();
             cartaNueva.GestureRecognizers.Add(new TapGestureRecognizer
             {
-                Command = new Command((object sender) => 
+                Command = new Command(() => 
                 {
-                    ClickTarjetaSuma(sender);
+                    ClickTarjetaSuma();
                 }
-                ),
-                CommandParameter = cartaNueva
+                )
             });
             cartaNueva.StyleId = nombreCarta;
 
             cartaNueva.EventoDeConteo += async (delta) => { await MostrarFeedbackAsync(delta); };
 
-            FlexLayoutContainer.Add(cartaNueva);
+            Contenedor_FlexLayout.Add(cartaNueva);
         }
 
         private void AgregaTarjetasJuego()
@@ -61,7 +62,10 @@ namespace MauiApp2
                 //AsignoEvento de animación a cada carta
                 cartaNueva.EventoDeConteo += async (delta) => { await MostrarFeedbackAsync(delta); };
 
-                FlexLayoutContainer.Add(cartaNueva);
+                //AsignoEvento de animación a cada carta
+                cartaNueva.EventoTarjetaSuma +=  () => { DesactivaCartaSumaDelegado(); };
+
+                Contenedor_FlexLayout.Add(cartaNueva);
             }
         }
 
@@ -104,34 +108,39 @@ namespace MauiApp2
             );
         }
 
-        private void ClickTarjetaSuma(object sender)
+        private void ClickTarjetaSuma()
         {
+            var tarjetaSuma = (CardView)Contenedor_FlexLayout.Children.FirstOrDefault(c => c.AutomationId == "_CartaSumarCarta")!;
+
+            if (tarjetaSuma == null)
+            {
+                return;
+            }
 
             if (MainPage.EstaCartaSumaActiva())
             {
-                MainPage.DesactivaCartaSuma();
-                DesactivaEstiloCartaSuma(sender);
+                MainPage.DesactivaCartaSuma(tarjetaSuma);
+                return;
             }
-            else
+            MainPage.ActivaCartaSuma(tarjetaSuma);
+        }
+
+        public void DesactivaCartaSumaDelegado()
+        {
+            var tarjetaSuma = (CardView)Contenedor_FlexLayout.Children.FirstOrDefault(c => c.AutomationId == "_CartaSumarCarta")!;
+
+            if (tarjetaSuma == null)
             {
-                MainPage.ActivaCartaSuma();
-                ActivaEstiloCartaSuma(sender);
-
+                return;
             }
+
+            DesactivaCartaSuma(tarjetaSuma);
         }
 
-        private void ActivaEstiloCartaSuma(object sender)
+        private static void DesactivaCartaSuma(object sender)
         {
-            var tarjeta = (CardView)sender;
+            CartaSumaActivada = false;
 
-            var borde = (Border)tarjeta.FindByName("BordoTarjeta");
-            borde.Stroke = Colors.CadetBlue;
-            borde.StrokeThickness = 5;
-
-        }
-
-        private void DesactivaEstiloCartaSuma(object sender)
-        {
             var tarjeta = (CardView)sender;
 
             var borde = (Border)tarjeta.FindByName("BordoTarjeta");
@@ -139,14 +148,15 @@ namespace MauiApp2
             borde.StrokeThickness = 2;
         }
 
-        public static void DesactivaCartaSuma()
-        {
-            CartaSumaActivada = false;
-        }
-
-        public static void ActivaCartaSuma()
+        public static void ActivaCartaSuma(object sender)
         {
             CartaSumaActivada = true;
+            var tarjeta = (CardView)sender;
+
+            var borde = (Border)tarjeta.FindByName("BordoTarjeta");
+            borde.Stroke = Colors.CadetBlue;
+            borde.StrokeThickness = 5;
+
         }
 
         public static bool EstaCartaSumaActiva()

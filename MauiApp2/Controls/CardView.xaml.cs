@@ -4,6 +4,7 @@ public partial class CardView : ContentView
 {
     private int contador = 0;
     public event Action<int>? EventoDeConteo;
+    public event Action? EventoTarjetaSuma;
 
     public static readonly BindableProperty NumeroProperty =
         BindableProperty.Create(nameof(Numero), typeof(string), typeof(CardView), "", propertyChanged: OnNumeroChanged);
@@ -66,6 +67,7 @@ public partial class CardView : ContentView
         Animacion(sender, e);
         Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(100));
         EventoDeConteo?.Invoke(valorCarta);
+        EventoTarjetaSuma?.Invoke();
 
     }
 

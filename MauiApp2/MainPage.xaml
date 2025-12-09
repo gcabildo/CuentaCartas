@@ -12,12 +12,13 @@
         <VerticalStackLayout>
             <ScrollView>
                 <FlexLayout
-                x:Name="FlexLayoutContainer"
+                x:Name="Contenedor_FlexLayout"
                 Direction="Row"
                 Wrap="Wrap"
                 AlignItems="Start"
                 JustifyContent="Center"
                 Padding="0">
+                    <!--Aqui van todas las cartas--> 
 
 
                 </FlexLayout>
