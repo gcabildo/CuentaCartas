@@ -6,56 +6,65 @@
     WidthRequest="50"
     HeightRequest="70"
     Margin="1"
+    ZIndex="10"
     >
 
 
     <ContentView.GestureRecognizers>
-        <TapGestureRecognizer Tapped="RestarCarta" NumberOfTapsRequired="1" />
+        <TapGestureRecognizer Tapped="RestarCarta"  />
 
-        <TapGestureRecognizer Tapped="SumarCarta" NumberOfTapsRequired="2" />
+        <!--<TapGestureRecognizer Tapped="SumarCarta" NumberOfTapsRequired="2" />-->
 
     </ContentView.GestureRecognizers>
 
 
     <!-- Imagen de fondo -->
-    <Grid>
-        <Image
-        Source="fondocarta.png"
-        Aspect="Fill"
-        Opacity="1" 
-            />
-
+    <Border
+         BackgroundColor="White"
+         Stroke="Black"
+         StrokeThickness="2"
+         StrokeShape="RoundRectangle 12"
+         Padding="0"
+        >
+    
         <Grid>
+            <!--<Image
+            Source="fondocarta.png"
+            Aspect="Fill"
+            Opacity="1" 
+                />-->
 
-            <!-- Número / símbolo de la carta -->
-            <Label
-        x:Name="lblNumero"
-        FontSize="12"
-        FontAttributes="Bold"
-        HorizontalOptions="Start"
-        VerticalOptions="Start"
-        Margin="4"
-        TextColor="Red"/>
+            <Grid>
 
-            <!-- Flechas / botones -->
-            <StackLayout
-        Orientation="Vertical"
-        HorizontalOptions="End"
-        VerticalOptions="Center"
-        Spacing="4">
+                <!-- Número / símbolo de la carta -->
+                <Label
+            x:Name="lblNumero"
+            FontSize="12"
+            FontAttributes="Bold"
+            HorizontalOptions="Start"
+            VerticalOptions="Start"
+            Margin="4"
+            TextColor="Red"/>
 
-            </StackLayout>
+                <!-- Flechas / botones -->
+                <StackLayout
+            Orientation="Vertical"
+            HorizontalOptions="End"
+            VerticalOptions="Center"
+            Spacing="4">
 
-            <!-- Contador -->
-            <Label
-        x:Name="lblContador"
-        FontSize="15"
-        HorizontalOptions="Center"
-        VerticalOptions="Center"
-        Text="0"
-        TextColor="Black"/>
+                </StackLayout>
 
+                <!-- Contador -->
+                <Label
+            x:Name="lblContador"
+            FontSize="15"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Text="0"
+            TextColor="Black"/>
+
+            </Grid>
         </Grid>
-    </Grid>
-
+    </Border>
 </ContentView>

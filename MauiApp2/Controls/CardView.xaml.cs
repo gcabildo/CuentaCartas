@@ -38,44 +38,40 @@ public partial class CardView : ContentView
 
     private void SumarCarta(object sender, TappedEventArgs e)
     {
-        Animacion(sender, e);
+        contador = Convert.ToInt32(EtiquetaContador);
+        App.ArregloDeGuardado[IdentificadorControl] = contador;
+        if (contador <= App.CantidadTotalPorCarta)
+        {
+            contador++;
+            App.ArregloDeGuardado[IdentificadorControl] = contador;
 
+            EtiquetaContador = contador.ToString();
 
-        //contador = Convert.ToInt32(EtiquetaContador);
-        //App.ArregloDeGuardado[IdentificadorControl] = contador;
-        //if (contador <= App.CantidadTotalPorCarta)
-        //{
-        //    contador++;
-        //    App.ArregloDeGuardado[IdentificadorControl] = contador;
+            Animacion(sender, e);
+            //Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(150));
 
-        //    EtiquetaContador = contador.ToString();
-
-        //    //Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(150));
-
-        //    //Animacion(sender, e);
-
-        //    //EventoDeConteo?.Invoke(1);
-        //}
+            //EventoDeConteo?.Invoke(1);
+        }
     }
 
     private void RestarCarta(object sender, TappedEventArgs e)
     {
+
+        contador = Convert.ToInt32(EtiquetaContador);
+        App.ArregloDeGuardado[IdentificadorControl] = contador;
+        if (contador > 0)
+        {
+            contador--;
+            App.ArregloDeGuardado[IdentificadorControl] = contador;
+
+            EtiquetaContador = contador.ToString();
+
             Animacion(sender, e);
 
-        //contador = Convert.ToInt32(EtiquetaContador);
-        //App.ArregloDeGuardado[IdentificadorControl] = contador;
-        //if (contador > 0)
-        //{
-        //    contador--;
-        //    App.ArregloDeGuardado[IdentificadorControl] = contador;
+            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(50));
 
-        //    EtiquetaContador = contador.ToString();
-            
-        //    //Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(50));
-
-
-        //    //EventoDeConteo?.Invoke(-1);
-        //}
+            EventoDeConteo?.Invoke(-1);
+        }
     }
 
     private async void Animacion(object sender, TappedEventArgs e){
