@@ -26,7 +26,15 @@ namespace MauiApp2
 
         }
 
-        
+        private void GuardaEstado()
+        {
+            Preferences.Set("_cantidadmazos_", CantidadMazos);
+
+            foreach (var itemArreglo in ArregloDeGuardado)
+            {
+                Preferences.Set(itemArreglo.Key, itemArreglo.Value);
+            }
+        }
 
 
         public void RecuperaEstado()
@@ -47,18 +55,14 @@ namespace MauiApp2
 
         protected override void OnSleep()
         {
-            foreach (var itemArreglo in ArregloDeGuardado)
-            {
-                if(itemArreglo.Value != 12){
-                    Console.WriteLine($"Guardando {itemArreglo.Key} con valor {itemArreglo.Value}");
-                }
-                Preferences.Set(itemArreglo.Key, itemArreglo.Value);
-            }
+            GuardaEstado();
         }
 
         protected override void OnResume()
         {
             RecuperaEstado();
         }
+
+        
     }
 }

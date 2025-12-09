@@ -198,10 +198,48 @@ namespace MauiApp2
 
         private void AccionReinicarCuenta(object sender, EventArgs e)
         {
-
+            AccionReinicarCuenta();
+        }
+        private void AccionReinicarCuenta()
+        {
             ReiniciarPreferenciasDeCartas();
             RepintaConteoEnTarjetas();
+        }
 
+        private void AccionAbrirAjustes(object sender, EventArgs e)
+        {
+            ModalPanel.IsVisible = true;
+            lblCantidadMazos_Modal.Text = App.CantidadMazos.ToString();
+        }
+
+        private void CerrarModal_Clicked(object sender, EventArgs e)
+        {
+            ModalPanel.IsVisible = false;
+        }
+
+        private void AceptarCantidadMazos(object sender, EventArgs e)
+        {
+            App.CantidadMazos = Convert.ToInt32(lblCantidadMazos_Modal.Text);
+            AccionReinicarCuenta();
+            ModalPanel.IsVisible = false;
+        }
+
+        private void DecrementaMazo(object sender, EventArgs e)
+        {
+            int cantidadActual = Convert.ToInt32(lblCantidadMazos_Modal.Text);
+            if (cantidadActual <= 1)
+                return;
+
+            lblCantidadMazos_Modal.Text = (--cantidadActual).ToString();
+        }
+
+        private void IncrementaMazo(object sender, EventArgs e)
+        {
+            int cantidadActual = Convert.ToInt32(lblCantidadMazos_Modal.Text);
+            if (cantidadActual >= 6)
+                return;
+
+            lblCantidadMazos_Modal.Text = (++cantidadActual).ToString();
         }
     }
 
