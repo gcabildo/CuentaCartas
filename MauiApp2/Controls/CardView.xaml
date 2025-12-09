@@ -11,7 +11,7 @@
 
 
     <ContentView.GestureRecognizers>
-        <TapGestureRecognizer Tapped="RestarCarta"  />
+        <TapGestureRecognizer Tapped="ClickEnCarta"  />
 
         <!--<TapGestureRecognizer Tapped="SumarCarta" NumberOfTapsRequired="2" />-->
 
@@ -20,6 +20,7 @@
 
     <!-- Imagen de fondo -->
     <Border
+        x:Name="BordoTarjeta"
          BackgroundColor="White"
          Stroke="Black"
          StrokeThickness="2"

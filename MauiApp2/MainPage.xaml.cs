@@ -2,18 +2,53 @@
 using Android.Telephony;
 using MauiApp2.Controls;
 using System.Linq;
+using System.Runtime.Serialization;
 using static MauiApp2.Enumerables;
 
 namespace MauiApp2
 {
     public partial class MainPage : ContentPage
     {
-
+        private static bool CartaSumaActivada { get; set; } = false;
         public MainPage()
         {
             InitializeComponent();
 
+            AgregaTarjetasJuego();
 
+            AgregaCartaDeSuma();
+
+        }
+
+        private void AgregaCartaDeSuma()
+        {
+            var cartaNueva = new CardView();
+            string nombreCarta = "_CartaSumarCarta";
+
+            cartaNueva.Numero = "";
+            cartaNueva.EtiquetaContador = "+ 1";
+            cartaNueva.LabelContador.TextColor = Colors.Green;
+            cartaNueva.LabelContador.FontSize = 16;
+            cartaNueva.LabelContador.FontFamily = "OpenSansBold";
+            cartaNueva.GestureRecognizers.Clear();
+            cartaNueva.GestureRecognizers.Add(new TapGestureRecognizer
+            {
+                Command = new Command((object sender) => 
+                {
+                    ClickTarjetaSuma(sender);
+                }
+                ),
+                CommandParameter = cartaNueva
+            });
+            cartaNueva.StyleId = nombreCarta;
+
+            cartaNueva.EventoDeConteo += async (delta) => { await MostrarFeedbackAsync(delta); };
+
+            FlexLayoutContainer.Add(cartaNueva);
+        }
+
+        private void AgregaTarjetasJuego()
+        {
             foreach (var itemArreglo in App.ArregloDeGuardado)
             {
                 var cartaNueva = new CardView();
@@ -28,7 +63,6 @@ namespace MauiApp2
 
                 FlexLayoutContainer.Add(cartaNueva);
             }
-
         }
 
         private async Task MostrarFeedbackAsync(int conteo)
@@ -70,11 +104,56 @@ namespace MauiApp2
             );
         }
 
-        private async void pruebaClic(object sender, TappedEventArgs e)
+        private void ClickTarjetaSuma(object sender)
         {
-            await((ContentView)sender).ScaleTo(0.97, 80, Easing.CubicOut);
-            await((ContentView)sender).ScaleTo(1, 80, Easing.CubicIn);
+
+            if (MainPage.EstaCartaSumaActiva())
+            {
+                MainPage.DesactivaCartaSuma();
+                DesactivaEstiloCartaSuma(sender);
+            }
+            else
+            {
+                MainPage.ActivaCartaSuma();
+                ActivaEstiloCartaSuma(sender);
+
+            }
         }
+
+        private void ActivaEstiloCartaSuma(object sender)
+        {
+            var tarjeta = (CardView)sender;
+
+            var borde = (Border)tarjeta.FindByName("BordoTarjeta");
+            borde.Stroke = Colors.CadetBlue;
+            borde.StrokeThickness = 5;
+
+        }
+
+        private void DesactivaEstiloCartaSuma(object sender)
+        {
+            var tarjeta = (CardView)sender;
+
+            var borde = (Border)tarjeta.FindByName("BordoTarjeta");
+            borde.Stroke = Colors.Black;
+            borde.StrokeThickness = 2;
+        }
+
+        public static void DesactivaCartaSuma()
+        {
+            CartaSumaActivada = false;
+        }
+
+        public static void ActivaCartaSuma()
+        {
+            CartaSumaActivada = true;
+        }
+
+        public static bool EstaCartaSumaActiva()
+        {
+            return CartaSumaActivada;
+        }
+
     }
 
 }
