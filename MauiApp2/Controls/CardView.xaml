@@ -1,41 +1,34 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<Frame
+<ContentView
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="MauiApp2.Controls.CardView"
-    BackgroundColor="White"
-    BorderColor="#333"
-    CornerRadius="10"
-    Padding="2"
     WidthRequest="50"
     HeightRequest="70"
-    HasShadow="False"
     Margin="1"
     >
-    <Frame.GestureRecognizers>
-        <TapGestureRecognizer
-            NumberOfTapsRequired="1"
-            Tapped="RestarCarta" />
 
-        <TapGestureRecognizer
-            NumberOfTapsRequired="2"
-            Tapped="SumarCarta" />
 
-        
-    </Frame.GestureRecognizers>
-    
+    <ContentView.GestureRecognizers>
+        <TapGestureRecognizer Tapped="RestarCarta" NumberOfTapsRequired="1" />
+
+        <TapGestureRecognizer Tapped="SumarCarta" NumberOfTapsRequired="2" />
+
+    </ContentView.GestureRecognizers>
+
+
     <!-- Imagen de fondo -->
     <Grid>
         <Image
         Source="fondocarta.png"
         Aspect="Fill"
-        Opacity=".50" 
+        Opacity="1" 
             />
 
         <Grid>
 
             <!-- Número / símbolo de la carta -->
-        <Label
+            <Label
         x:Name="lblNumero"
         FontSize="12"
         FontAttributes="Bold"
@@ -64,5 +57,5 @@
 
         </Grid>
     </Grid>
-    
-</Frame>
+
+</ContentView>

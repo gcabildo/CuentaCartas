@@ -33,6 +33,45 @@
            VerticalOptions="Center"
            TranslationY="20"
            ZIndex="10" />
-        
+
+
+        <ContentView
+            WidthRequest="50"
+            HeightRequest="70"
+            >
+
+            <ContentView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="pruebaClic" />
+            </ContentView.GestureRecognizers>
+
+
+            <Border
+            BackgroundColor="White"
+            Stroke="Black"
+            StrokeThickness="2"
+            StrokeShape="RoundRectangle 12"
+            Padding="10">
+
+            <Grid>
+                <Label
+            x:Name="LblValor"
+            Text="A"
+            FontSize="30"
+            HorizontalOptions="Start"
+            VerticalOptions="Start" />
+
+                <Label
+            x:Name="LblContador"
+            Text="0"
+            FontSize="20"
+            HorizontalOptions="End"
+            VerticalOptions="End"
+            Margin="5" />
+            </Grid>
+
+            </Border>
+
+        </ContentView>
+
     </Grid>
 </ContentPage>

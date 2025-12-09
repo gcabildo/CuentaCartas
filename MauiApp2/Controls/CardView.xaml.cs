@@ -1,6 +1,6 @@
 ﻿namespace MauiApp2.Controls;
 
-public partial class CardView : Frame
+public partial class CardView : ContentView
 {
     private int contador = 0;
     public event Action<int>? EventoDeConteo;
@@ -38,45 +38,49 @@ public partial class CardView : Frame
 
     private void SumarCarta(object sender, TappedEventArgs e)
     {
-        contador = Convert.ToInt32(EtiquetaContador);
-        App.ArregloDeGuardado[IdentificadorControl] = contador;
-        if (contador <= App.CantidadTotalPorCarta)
-        {
-            contador++;
-            App.ArregloDeGuardado[IdentificadorControl] = contador;
+        Animacion(sender, e);
 
-            EtiquetaContador = contador.ToString();
 
-            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(150));
+        //contador = Convert.ToInt32(EtiquetaContador);
+        //App.ArregloDeGuardado[IdentificadorControl] = contador;
+        //if (contador <= App.CantidadTotalPorCarta)
+        //{
+        //    contador++;
+        //    App.ArregloDeGuardado[IdentificadorControl] = contador;
 
-            Animacion(sender, e);
+        //    EtiquetaContador = contador.ToString();
 
-            EventoDeConteo?.Invoke(1);
-        }
+        //    //Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(150));
+
+        //    //Animacion(sender, e);
+
+        //    //EventoDeConteo?.Invoke(1);
+        //}
     }
 
     private void RestarCarta(object sender, TappedEventArgs e)
     {
-        contador = Convert.ToInt32(EtiquetaContador);
-        App.ArregloDeGuardado[IdentificadorControl] = contador;
-        if (contador > 0)
-        {
-            contador--;
-            App.ArregloDeGuardado[IdentificadorControl] = contador;
-
-            EtiquetaContador = contador.ToString();
-            
-            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(50));
-
             Animacion(sender, e);
 
-            EventoDeConteo?.Invoke(-1);
-        }
+        //contador = Convert.ToInt32(EtiquetaContador);
+        //App.ArregloDeGuardado[IdentificadorControl] = contador;
+        //if (contador > 0)
+        //{
+        //    contador--;
+        //    App.ArregloDeGuardado[IdentificadorControl] = contador;
+
+        //    EtiquetaContador = contador.ToString();
+            
+        //    //Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(50));
+
+
+        //    //EventoDeConteo?.Invoke(-1);
+        //}
     }
 
     private async void Animacion(object sender, TappedEventArgs e){
-        await((Frame)sender).ScaleTo(0.8, 10, Easing.CubicOut);
-        await((Frame)sender).ScaleTo(1.0, 50, Easing.CubicIn);
+        await ((ContentView)sender).ScaleTo(0.97, 80, Easing.CubicOut);
+        await ((ContentView)sender).ScaleTo(1, 80, Easing.CubicIn);
     }
 
 }

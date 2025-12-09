@@ -70,8 +70,11 @@ namespace MauiApp2
             );
         }
 
-      
-
+        private async void pruebaClic(object sender, TappedEventArgs e)
+        {
+            await((ContentView)sender).ScaleTo(0.97, 80, Easing.CubicOut);
+            await((ContentView)sender).ScaleTo(1, 80, Easing.CubicIn);
+        }
     }
 
 }
