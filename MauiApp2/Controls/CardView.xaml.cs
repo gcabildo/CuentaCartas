@@ -21,6 +21,12 @@ public partial class CardView : ContentView
         set => lblPorcetajeSalida.Text = value;
     }
 
+    public Label LabelPorcentajeSalida
+    {
+        get => lblPorcetajeSalida;
+        set => lblPorcetajeSalida = value;
+    }
+
     public Label LabelContador
     {
         get => lblContador;

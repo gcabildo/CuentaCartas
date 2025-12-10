@@ -1,5 +1,6 @@
 ﻿
 using Android.Telephony;
+using Google.Android.Material.Color;
 using MauiApp2.Controls;
 using System.Linq;
 using System.Runtime.Serialization;
@@ -213,6 +214,7 @@ namespace MauiApp2
 
                 tarjeta.EtiquetaContador = itemArreglo.Value.ToString();
                 tarjeta.EtiquetaPorcentajeSalida = DamePorcentajeSalidaCartaDelegado(itemArreglo.Value);
+                
             }
         }
 
@@ -289,7 +291,7 @@ namespace MauiApp2
         private void IncrementaMazo(object sender, EventArgs e)
         {
             int cantidadActual = Convert.ToInt32(lblCantidadMazos_Modal.Text);
-            if (cantidadActual >= 6)
+            if (cantidadActual >= 8)
                 return;
 
             lblCantidadMazos_Modal.Text = (++cantidadActual).ToString();
