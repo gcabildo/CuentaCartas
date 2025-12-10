@@ -21,8 +21,8 @@
                 Clicked="AccionReinicarCuenta"/>
 
             <Label Grid.Column="1"
-               Text=""
-            x:Name="lblTituloCentral"
+               Text="Cuenta Cartas"
+                x:Name="lblTituloCentral"
                HorizontalOptions="Center"
                VerticalOptions="Center"
                TextColor="White" />
@@ -89,7 +89,7 @@ HasShadow="True">
 
                     <VerticalStackLayout Spacing="15">
 
-                        <Label Text="Opciones"
+                        <Label Text="Mazos"
            FontSize="20"
            TextColor="Black"
            HorizontalOptions="Center"/>
@@ -110,8 +110,10 @@ HasShadow="True">
                             x:Name="lblCantidadMazos_Modal"
                             Text="Cantidad de mazos" 
                             FontSize="20"
+                            TextColor="Black"   
                             HorizontalOptions="Center"
                             VerticalOptions="Center"
+                            ZIndex="11"
                             />
                             
                             

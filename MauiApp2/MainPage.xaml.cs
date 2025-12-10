@@ -18,6 +18,8 @@ namespace MauiApp2
 
             AgregaCartaDeSuma();
 
+            ConteoTotalDelegado();
+
         }
 
         private void AgregaCartaDeSuma()
@@ -64,7 +66,11 @@ namespace MauiApp2
                 cartaNueva.EventoDeConteo += async (delta) => { await MostrarFeedbackAsync(delta); };
 
                 //AsignoEvento de animación a cada carta
-                cartaNueva.EventoTarjetaSuma +=  () => { DesactivaCartaSumaDelegado(); };
+                cartaNueva.EventoClickTarjeta +=  () => { 
+                    DesactivaCartaSumaDelegado();
+                    ConteoTotalDelegado();
+                };
+                
 
                 Contenedor_FlexLayout.Add(cartaNueva);
             }
@@ -137,14 +143,22 @@ namespace MauiApp2
 
             DesactivaCartaSuma(tarjetaSuma);
         }
+        private void ConteoTotalDelegado()
+        {
+            int sumaCartasContadas = App.ArregloDeGuardado.Sum(c => c.Value);
+            var totalCartas = App._CantidadCartasPorPalo * App.CantidadTotalPorCarta;
 
+            string texto = $"{sumaCartasContadas}/{totalCartas}";
+            lblTituloCentral.Text = texto;
+        }
         private static void DesactivaCartaSuma(object sender)
         {
             CartaSumaActivada = false;
-
             var tarjeta = (CardView)sender;
 
+
             var borde = (Border)tarjeta.FindByName("BordoTarjeta");
+            borde.BackgroundColor = Colors.White;
             borde.Stroke = Colors.Black;
             borde.StrokeThickness = 2;
         }
@@ -154,8 +168,10 @@ namespace MauiApp2
             CartaSumaActivada = true;
             var tarjeta = (CardView)sender;
 
+
             var borde = (Border)tarjeta.FindByName("BordoTarjeta");
-            borde.Stroke = Colors.CadetBlue;
+            borde.BackgroundColor = Colors.Gray;
+            borde.Stroke = Colors.LightBlue;
             borde.StrokeThickness = 5;
 
         }
@@ -204,11 +220,20 @@ namespace MauiApp2
         {
             ReiniciarPreferenciasDeCartas();
             RepintaConteoEnTarjetas();
+            ConteoTotalDelegado();
+            VibrarTelefono(200);
+        }
+
+        private void VibrarTelefono(long Milisegundos = 100)
+        {
+            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(Milisegundos));
         }
 
         private void AccionAbrirAjustes(object sender, EventArgs e)
         {
-            ModalPanel.IsVisible = true;
+
+            
+            ModalPanel.IsVisible = !ModalPanel.IsVisible;
             lblCantidadMazos_Modal.Text = App.CantidadMazos.ToString();
         }
 

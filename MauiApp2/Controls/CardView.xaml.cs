@@ -4,7 +4,7 @@ public partial class CardView : ContentView
 {
     private int contador = 0;
     public event Action<int>? EventoDeConteo;
-    public event Action? EventoTarjetaSuma;
+    public event Action? EventoClickTarjeta;
 
     public static readonly BindableProperty NumeroProperty =
         BindableProperty.Create(nameof(Numero), typeof(string), typeof(CardView), "", propertyChanged: OnNumeroChanged);
@@ -55,25 +55,33 @@ public partial class CardView : ContentView
 
         //Carta mayor a 0 y
         //Carta menor a la cantidad total permitida
-        if ((contador + valorCarta) <= 0 || (contador + valorCarta) > App.CantidadTotalPorCarta)
+        if ((contador + valorCarta) < 0 || (contador + valorCarta) > App.CantidadTotalPorCarta)
         {
             return;
         }
 
         contador += valorCarta;
         App.ArregloDeGuardado[IdentificadorControl] = contador;
+
         EtiquetaContador = contador.ToString();
         
         Animacion(sender, e);
-        Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(100));
+        VibrarTelefono();
         EventoDeConteo?.Invoke(valorCarta);
-        EventoTarjetaSuma?.Invoke();
+        EventoClickTarjeta?.Invoke();
 
     }
+
+   
 
     private async void Animacion(object sender, TappedEventArgs e){
         await ((ContentView)sender).ScaleTo(0.97, 80, Easing.CubicOut);
         await ((ContentView)sender).ScaleTo(1, 80, Easing.CubicIn);
+    }
+
+    private void VibrarTelefono(long Milisegundos = 100)
+    {
+        Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(Milisegundos));
     }
 
 }
