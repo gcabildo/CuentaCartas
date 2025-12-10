@@ -39,6 +39,8 @@ namespace MauiApp2
 
         public void RecuperaEstado()
         {
+            CantidadMazos = Preferences.Get("_cantidadmazos_", 3);
+
             ArregloDeGuardado = new Dictionary<string, int>();
             foreach (var itemEnum in Enum.GetValues(typeof(CodigoCarta)))
             {

@@ -12,9 +12,6 @@
 
     <ContentView.GestureRecognizers>
         <TapGestureRecognizer Tapped="ClickEnCarta"  />
-
-        <!--<TapGestureRecognizer Tapped="SumarCarta" NumberOfTapsRequired="2" />-->
-
     </ContentView.GestureRecognizers>
 
 
@@ -64,6 +61,14 @@
             VerticalOptions="Center"
             Text="0"
             TextColor="Black"/>
+
+                <Label
+                x:Name="lblPorcetajeSalida"
+                FontSize="10"
+                HorizontalOptions="Center"
+                VerticalOptions="End"
+                Text="100%"
+                TextColor="DarkGray"/>
 
             </Grid>
         </Grid>

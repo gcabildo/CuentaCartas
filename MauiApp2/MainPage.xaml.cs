@@ -193,7 +193,17 @@ namespace MauiApp2
                 }
 
                 tarjeta.EtiquetaContador = itemArreglo.Value.ToString();
+                tarjeta.EtiquetaPorcentajeSalida = DamePorcentajeSalidaCarta(itemArreglo.Value);
             }
+        }
+
+        private string DamePorcentajeSalidaCarta(int cantidadCarta)
+        {
+            decimal porcentaje = (cantidadCarta * 100) / App.CantidadTotalPorCarta;
+
+            porcentaje = Math.Round(porcentaje,1);
+
+            return $"{porcentaje}%";
         }
 
         private void ReiniciarPreferenciasDeCartas()
@@ -231,8 +241,6 @@ namespace MauiApp2
 
         private void AccionAbrirAjustes(object sender, EventArgs e)
         {
-
-            
             ModalPanel.IsVisible = !ModalPanel.IsVisible;
             lblCantidadMazos_Modal.Text = App.CantidadMazos.ToString();
         }

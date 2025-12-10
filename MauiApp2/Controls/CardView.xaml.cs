@@ -15,6 +15,12 @@ public partial class CardView : ContentView
         set => lblContador.Text = value;
     }
 
+    public string EtiquetaPorcentajeSalida
+    {
+        get => lblPorcetajeSalida.Text;
+        set => lblPorcetajeSalida.Text = value;
+    }
+
     public Label LabelContador
     {
         get => lblContador;
@@ -64,7 +70,8 @@ public partial class CardView : ContentView
         App.ArregloDeGuardado[IdentificadorControl] = contador;
 
         EtiquetaContador = contador.ToString();
-        
+        EtiquetaPorcentajeSalida = DamePorcentajeSalidaCarta(contador);
+
         Animacion(sender, e);
         VibrarTelefono();
         EventoDeConteo?.Invoke(valorCarta);
@@ -72,7 +79,14 @@ public partial class CardView : ContentView
 
     }
 
-   
+    private string DamePorcentajeSalidaCarta(int cantidadCarta)
+    {
+        decimal porcentaje = (cantidadCarta * 100) / App.CantidadTotalPorCarta;
+
+        porcentaje = Math.Round(porcentaje, 1);
+
+        return $"{porcentaje}%";
+    }
 
     private async void Animacion(object sender, TappedEventArgs e){
         await ((ContentView)sender).ScaleTo(0.97, 80, Easing.CubicOut);

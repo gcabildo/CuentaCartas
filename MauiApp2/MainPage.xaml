@@ -87,9 +87,10 @@ VerticalOptions="Center"
 HorizontalOptions="Center"
 HasShadow="True">
 
-                    <VerticalStackLayout Spacing="15">
+                    <VerticalStackLayout Spacing="1">
 
                         <Label Text="Mazos"
+                               
            FontSize="20"
            TextColor="Black"
            HorizontalOptions="Center"/>
@@ -112,7 +113,6 @@ HasShadow="True">
                             FontSize="20"
                             TextColor="Black"   
                             HorizontalOptions="Center"
-                            VerticalOptions="Center"
                             ZIndex="11"
                             />
                             
