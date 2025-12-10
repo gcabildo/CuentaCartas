@@ -9,15 +9,15 @@ namespace MauiApp2
 
         public static int _CantidadCartasPorPalo { get { return 13; } }
         public static int _CantidadPalosPorMazo { get { return 4; } }
-        public static int CantidadMazos = 0;
-        public static int CantidadTotalPorCarta { get => CantidadMazos * _CantidadPalosPorMazo;  }
+        public static int _CantidadMazos;
+        public static int _CantidadTotalPorCarta { get => _CantidadMazos * _CantidadPalosPorMazo;  }
 
         public static Dictionary<string, int> ArregloDeGuardado = new Dictionary<string, int>();
         public App()
         {
             InitializeComponent();
 
-            CantidadMazos = Preferences.Get("_cantidadmazos_", 3);
+            _CantidadMazos = Preferences.Get("_cantidadmazos_", 3);
             RecuperaEstado();
             
             
@@ -28,7 +28,7 @@ namespace MauiApp2
 
         private void GuardaEstado()
         {
-            Preferences.Set("_cantidadmazos_", CantidadMazos);
+            Preferences.Set("_cantidadmazos_", _CantidadMazos);
 
             foreach (var itemArreglo in ArregloDeGuardado)
             {
@@ -39,7 +39,7 @@ namespace MauiApp2
 
         public void RecuperaEstado()
         {
-            CantidadMazos = Preferences.Get("_cantidadmazos_", 3);
+            _CantidadMazos = Preferences.Get("_cantidadmazos_", 3);
 
             ArregloDeGuardado = new Dictionary<string, int>();
             foreach (var itemEnum in Enum.GetValues(typeof(CodigoCarta)))
@@ -48,7 +48,7 @@ namespace MauiApp2
                 string llaveCarta = itemEnum.ToString() ?? "_Carta" + itemEnum;
 
                 // Obtener el valor guardado
-                int valorCartaGuardado = Preferences.Get(llaveCarta, CantidadTotalPorCarta);
+                int valorCartaGuardado = Preferences.Get(llaveCarta, _CantidadTotalPorCarta);
 
                 // Guardar en el diccionario
                 ArregloDeGuardado.Add(llaveCarta, valorCartaGuardado);

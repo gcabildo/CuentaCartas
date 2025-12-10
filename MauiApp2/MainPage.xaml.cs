@@ -1,9 +1,5 @@
 ﻿
-using Android.Telephony;
-using Google.Android.Material.Color;
 using MauiApp2.Controls;
-using System.Linq;
-using System.Runtime.Serialization;
 using static MauiApp2.Enumerables;
 
 namespace MauiApp2
@@ -11,6 +7,7 @@ namespace MauiApp2
     public partial class MainPage : ContentPage
     {
         private static bool CartaSumaActivada { get; set; } = false;
+        private List<CardView> listaCartas = new List<CardView>();
         public MainPage()
         {
             InitializeComponent();
@@ -19,7 +16,7 @@ namespace MauiApp2
 
             AgregaCartaDeSuma();
 
-            ConteoTotalDelegado();
+            ActualizaConteoTotal();
 
         }
 
@@ -61,7 +58,7 @@ namespace MauiApp2
 
                 cartaNueva.Numero = nombreCarta;
                 cartaNueva.EtiquetaContador = itemArreglo.Value.ToString();
-                cartaNueva.EtiquetaPorcentajeSalida = DamePorcentajeSalidaCartaDelegado(App.CantidadTotalPorCarta);
+                cartaNueva.EtiquetaPorcentajeSalida = DamePorcentajeSalidaCartaDelegado(App._CantidadTotalPorCarta);
                 cartaNueva.StyleId = itemArreglo.Key; // Asignar el identificador de la carta
                 cartaNueva.AutomationId = itemArreglo.Key;
 
@@ -75,7 +72,7 @@ namespace MauiApp2
                     RepintaPorcentajeEnTarjetasDelegado();
                 };
                 
-
+                listaCartas.Add(cartaNueva);
                 Contenedor_FlexLayout.Add(cartaNueva);
             }
         }
@@ -147,10 +144,15 @@ namespace MauiApp2
 
             DesactivaCartaSuma(tarjetaSuma);
         }
+
+        private void ActualizaConteoTotal()
+        {
+            ConteoTotalDelegado();
+        }
         private void ConteoTotalDelegado()
         {
             int sumaCartasContadas = App.ArregloDeGuardado.Sum(c => c.Value);
-            var totalCartas = App._CantidadCartasPorPalo * App.CantidadTotalPorCarta;
+            var totalCartas = App._CantidadCartasPorPalo * App._CantidadTotalPorCarta;
 
             string texto = $"{sumaCartasContadas}/{totalCartas}";
             lblTituloCentral.Text = texto;
@@ -189,7 +191,7 @@ namespace MauiApp2
         {
             foreach (var itemArreglo in App.ArregloDeGuardado)
             {
-                var tarjeta = (CardView)Contenedor_FlexLayout.Children.FirstOrDefault(c => c.AutomationId == itemArreglo.Key)!;
+                var tarjeta = listaCartas.FirstOrDefault(c => c.AutomationId == itemArreglo.Key)!;
 
                 if(tarjeta == null)
                 {
@@ -205,7 +207,7 @@ namespace MauiApp2
         {
             foreach (var itemArreglo in App.ArregloDeGuardado)
             {
-                var tarjeta = (CardView)Contenedor_FlexLayout.Children.FirstOrDefault(c => c.AutomationId == itemArreglo.Key)!;
+                var tarjeta = listaCartas.FirstOrDefault(c => c.AutomationId == itemArreglo.Key)!;
 
                 if (tarjeta == null)
                 {
@@ -237,10 +239,10 @@ namespace MauiApp2
                 string llaveCarta = itemEnum.ToString() ?? "_Carta" + itemEnum;
 
                 // Guardar el valor en preferencias
-                Preferences.Set(llaveCarta, App.CantidadTotalPorCarta);
+                Preferences.Set(llaveCarta, App._CantidadTotalPorCarta);
 
                 // Guardar en el diccionario
-                App.ArregloDeGuardado.Add(llaveCarta, App.CantidadTotalPorCarta);
+                App.ArregloDeGuardado.Add(llaveCarta, App._CantidadTotalPorCarta);
             }
         }
 
@@ -264,7 +266,7 @@ namespace MauiApp2
         private void AccionAbrirAjustes(object sender, EventArgs e)
         {
             ModalPanel.IsVisible = !ModalPanel.IsVisible;
-            lblCantidadMazos_Modal.Text = App.CantidadMazos.ToString();
+            lblCantidadMazos_Modal.Text = App._CantidadMazos.ToString();
         }
 
         private void CerrarModal_Clicked(object sender, EventArgs e)
@@ -274,7 +276,7 @@ namespace MauiApp2
 
         private void AceptarCantidadMazos(object sender, EventArgs e)
         {
-            App.CantidadMazos = Convert.ToInt32(lblCantidadMazos_Modal.Text);
+            App._CantidadMazos = Convert.ToInt32(lblCantidadMazos_Modal.Text);
             AccionReinicarCuenta();
             ModalPanel.IsVisible = false;
         }
