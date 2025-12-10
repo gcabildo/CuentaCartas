@@ -94,7 +94,7 @@ HasShadow="True">
            TextColor="Black"
            HorizontalOptions="Center"/>
 
-                        <Grid ColumnDefinitions="Auto,50,Auto"
+                        <Grid ColumnDefinitions="Auto,Auto,Auto"
                               ColumnSpacing="1"
                               HorizontalOptions="Center"
                               VerticalOptions="Center">
@@ -109,7 +109,7 @@ HasShadow="True">
                             <Label Grid.Column="1"
                             x:Name="lblCantidadMazos_Modal"
                             Text="Cantidad de mazos" 
-                            FontSize="30"
+                            FontSize="20"
                             HorizontalOptions="Center"
                             VerticalOptions="Center"
                             />

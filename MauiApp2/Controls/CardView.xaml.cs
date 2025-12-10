@@ -55,7 +55,7 @@ public partial class CardView : ContentView
 
         //Carta mayor a 0 y
         //Carta menor a la cantidad total permitida
-        if ((contador + valorCarta) <= 0 || (contador + valorCarta) >= App.CantidadTotalPorCarta)
+        if ((contador + valorCarta) <= 0 || (contador + valorCarta) > App.CantidadTotalPorCarta)
         {
             return;
         }
