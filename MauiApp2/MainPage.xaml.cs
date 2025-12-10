@@ -29,6 +29,7 @@ namespace MauiApp2
 
             cartaNueva.Numero = "";
             cartaNueva.EtiquetaContador = "+ 1";
+            cartaNueva.EtiquetaPorcentajeSalida = "";
             cartaNueva.StyleId = nombreCarta;
             cartaNueva.AutomationId = nombreCarta;
             cartaNueva.LabelContador.TextColor = Colors.Green;
@@ -59,6 +60,7 @@ namespace MauiApp2
 
                 cartaNueva.Numero = nombreCarta;
                 cartaNueva.EtiquetaContador = itemArreglo.Value.ToString();
+                cartaNueva.EtiquetaPorcentajeSalida = DamePorcentajeSalidaCartaDelegado(App.CantidadTotalPorCarta);
                 cartaNueva.StyleId = itemArreglo.Key; // Asignar el identificador de la carta
                 cartaNueva.AutomationId = itemArreglo.Key;
 
@@ -66,9 +68,10 @@ namespace MauiApp2
                 cartaNueva.EventoDeConteo += async (delta) => { await MostrarFeedbackAsync(delta); };
 
                 //AsignoEvento de animación a cada carta
-                cartaNueva.EventoClickTarjeta +=  () => { 
+                cartaNueva.EventoClickTarjeta_Delegado +=  () => { 
                     DesactivaCartaSumaDelegado();
                     ConteoTotalDelegado();
+                    RepintaPorcentajeEnTarjetasDelegado();
                 };
                 
 
@@ -193,15 +196,32 @@ namespace MauiApp2
                 }
 
                 tarjeta.EtiquetaContador = itemArreglo.Value.ToString();
-                tarjeta.EtiquetaPorcentajeSalida = DamePorcentajeSalidaCarta(itemArreglo.Value);
+                tarjeta.EtiquetaPorcentajeSalida = DamePorcentajeSalidaCartaDelegado(itemArreglo.Value);
             }
         }
 
-        private string DamePorcentajeSalidaCarta(int cantidadCarta)
+        private void RepintaPorcentajeEnTarjetasDelegado()
         {
-            decimal porcentaje = (cantidadCarta * 100) / App.CantidadTotalPorCarta;
+            foreach (var itemArreglo in App.ArregloDeGuardado)
+            {
+                var tarjeta = (CardView)Contenedor_FlexLayout.Children.FirstOrDefault(c => c.AutomationId == itemArreglo.Key)!;
 
-            porcentaje = Math.Round(porcentaje,1);
+                if (tarjeta == null)
+                {
+                    continue;
+                }
+
+                tarjeta.EtiquetaContador = itemArreglo.Value.ToString();
+                tarjeta.EtiquetaPorcentajeSalida = DamePorcentajeSalidaCartaDelegado(itemArreglo.Value);
+            }
+        }
+
+        private string DamePorcentajeSalidaCartaDelegado(int cantidadCarta)
+        {
+            int cantidadCartasActuales = App.ArregloDeGuardado.Sum(c => c.Value);
+            decimal porcentaje = 100 * ((decimal)cantidadCarta / (decimal)cantidadCartasActuales);
+
+            porcentaje = Math.Round(porcentaje,2);
 
             return $"{porcentaje}%";
         }

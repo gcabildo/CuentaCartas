@@ -4,7 +4,7 @@ public partial class CardView : ContentView
 {
     private int contador = 0;
     public event Action<int>? EventoDeConteo;
-    public event Action? EventoClickTarjeta;
+    public event Action? EventoClickTarjeta_Delegado;
 
     public static readonly BindableProperty NumeroProperty =
         BindableProperty.Create(nameof(Numero), typeof(string), typeof(CardView), "", propertyChanged: OnNumeroChanged);
@@ -70,22 +70,12 @@ public partial class CardView : ContentView
         App.ArregloDeGuardado[IdentificadorControl] = contador;
 
         EtiquetaContador = contador.ToString();
-        EtiquetaPorcentajeSalida = DamePorcentajeSalidaCarta(contador);
 
         Animacion(sender, e);
         VibrarTelefono();
         EventoDeConteo?.Invoke(valorCarta);
-        EventoClickTarjeta?.Invoke();
+        EventoClickTarjeta_Delegado?.Invoke();
 
-    }
-
-    private string DamePorcentajeSalidaCarta(int cantidadCarta)
-    {
-        decimal porcentaje = (cantidadCarta * 100) / App.CantidadTotalPorCarta;
-
-        porcentaje = Math.Round(porcentaje, 1);
-
-        return $"{porcentaje}%";
     }
 
     private async void Animacion(object sender, TappedEventArgs e){
