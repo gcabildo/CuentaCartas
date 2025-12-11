@@ -16,6 +16,12 @@ namespace MauiApp2
             Picas
         }
 
+        public enum  GrupoCarta
+        {
+            CartaAlta = 1,
+            CartaBaja = -1
+        }
+
         public enum CodigoCarta
         {
             _CartaA = 1,
