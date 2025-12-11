@@ -13,6 +13,8 @@ namespace MauiApp2
         private List<CardView> listaCartaAlta = new List<CardView>();
         private Label EtiquetaGrupoBajas;
         private Label EtiquetaGrupoAltas;
+        private VerticalStackLayout layOutAltas;
+        private VerticalStackLayout layOutBajas;
 
         public MainPage()
         {
@@ -57,16 +59,16 @@ namespace MauiApp2
 
         private void AgregaTarjetasJuego()
         {
-            var verticalLayBajas = new VerticalStackLayout()
+            layOutBajas = new VerticalStackLayout()
             {
                 BackgroundColor = Colors.Gray,
                 HeightRequest = 80,
                 AutomationId = "_VerticalLayBajas"
             };
 
-            var verticalLayAltas = new VerticalStackLayout()
+            layOutAltas = new VerticalStackLayout()
             {
-                BackgroundColor = Colors.Green,
+                BackgroundColor = Colors.Gray,
                 HeightRequest = 80,
                 AutomationId = "_VerticalLayAltas"
             };
@@ -93,9 +95,9 @@ namespace MauiApp2
             var flexLayBajas = new FlexLayout(){};
             var flexLayAltas = new FlexLayout(){ };
 
-            
-            verticalLayBajas.Add(flexLayBajas);
-            verticalLayAltas.Add(flexLayAltas);
+
+            layOutBajas.Add(flexLayBajas);
+            layOutAltas.Add(flexLayAltas);
             
             foreach (var itemArreglo in App.ArregloDeGuardado)
             {
@@ -126,8 +128,8 @@ namespace MauiApp2
                 //Agrego a Grupo de cartas bajas
                 if(valorCodigoCarta >= 2 && valorCodigoCarta <= 5)
                 {
-                    if (!Contenedor_FlexLayout.Children.Any(c => c.AutomationId == verticalLayBajas.AutomationId))
-                        Contenedor_FlexLayout.Add(verticalLayBajas);
+                    if (!Contenedor_FlexLayout.Children.Any(c => c.AutomationId == layOutBajas.AutomationId))
+                        Contenedor_FlexLayout.Add(layOutBajas);
 
                     flexLayBajas.Add(cartaNueva);
                     listaCartaBaja.Add(cartaNueva);
@@ -135,8 +137,8 @@ namespace MauiApp2
                 //Agrego a Grupo de cartas Altas
                 else if (valorCodigoCarta >= 10 && valorCodigoCarta <= 13)
                 {
-                    if (!Contenedor_FlexLayout.Children.Any(c => c.AutomationId == verticalLayAltas.AutomationId))
-                        Contenedor_FlexLayout.Add(verticalLayAltas);
+                    if (!Contenedor_FlexLayout.Children.Any(c => c.AutomationId == layOutAltas.AutomationId))
+                        Contenedor_FlexLayout.Add(layOutAltas);
 
                     flexLayAltas.Add(cartaNueva);
                     listaCartaAlta.Add(cartaNueva);
@@ -148,8 +150,8 @@ namespace MauiApp2
 
             }
 
-            verticalLayBajas.Add(EtiquetaGrupoBajas);
-            verticalLayAltas.Add(EtiquetaGrupoAltas);
+            layOutBajas.Add(EtiquetaGrupoBajas);
+            layOutAltas.Add(EtiquetaGrupoAltas);
         }
 
         private async Task MostrarFeedbackAsync(int conteo)
@@ -299,8 +301,27 @@ namespace MauiApp2
 
         private void RepitaPorcentajeEnGrupo()
         {
-            EtiquetaGrupoBajas.Text = DamePorcentajeSalidaGrupo(GrupoCarta.CartaBaja);
-            EtiquetaGrupoAltas.Text = DamePorcentajeSalidaGrupo(GrupoCarta.CartaAlta);
+            decimal ValorSumadoBajas = listaCartaBaja.Sum(c => Convert.ToDecimal(c.EtiquetaPorcentajeSalida.Replace("%", "")));
+            decimal ValorSumadoAltas = listaCartaAlta.Sum(c => Convert.ToDecimal(c.EtiquetaPorcentajeSalida.Replace("%", "")));
+
+            EtiquetaGrupoBajas.Text = $"{ValorSumadoBajas}%";
+            EtiquetaGrupoAltas.Text = $"{ValorSumadoAltas}%";
+
+            if(ValorSumadoAltas > ValorSumadoBajas)
+            {
+                layOutAltas.BackgroundColor = Colors.Green;
+                layOutBajas.BackgroundColor = Colors.Gray;
+            }
+            else if(ValorSumadoAltas < ValorSumadoBajas)
+            {
+                layOutBajas.BackgroundColor = Colors.Green;
+                layOutAltas.BackgroundColor = Colors.Gray;
+            }
+            else
+            {
+                layOutBajas.BackgroundColor = Colors.Gray;
+                layOutAltas.BackgroundColor = Colors.Gray;
+            }
         }
 
         private string DamePorcentajeSalidaCartaDelegado(int cantidadCarta)
@@ -313,22 +334,6 @@ namespace MauiApp2
             return $"{porcentaje}%";
         }
 
-        private string DamePorcentajeSalidaGrupo(GrupoCarta grupoCarta)
-        {
-            string respuesta = "";
-            if (grupoCarta == GrupoCarta.CartaBaja)
-            {
-                decimal ValorSumado = listaCartaBaja.Sum(c => Convert.ToDecimal(c.EtiquetaPorcentajeSalida.Replace("%","")));
-
-                respuesta = $"{ValorSumado}%";
-            }
-            else if (grupoCarta == GrupoCarta.CartaAlta)
-            {
-                decimal ValorSumado = listaCartaAlta.Sum(c => Convert.ToDecimal(c.EtiquetaPorcentajeSalida.Replace("%", "")));
-                respuesta =  $"{ValorSumado}%";
-            }
-            return respuesta;
-        }
 
         private void ReiniciarPreferenciasDeCartas()
         {
