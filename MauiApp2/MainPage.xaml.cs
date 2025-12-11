@@ -1,5 +1,6 @@
 ﻿
 using MauiApp2.Controls;
+using Microsoft.Maui.Controls.PlatformConfiguration;
 using static MauiApp2.Enumerables;
 
 namespace MauiApp2
@@ -24,6 +25,67 @@ namespace MauiApp2
             AgregaCartaDeSuma();
 
             ActualizaConteoTotal();
+
+        }
+
+
+        public void ProcesaTecla(Windows.System.VirtualKey tecla)
+        {
+            switch (tecla)
+            {
+                case Windows.System.VirtualKey.Number1:
+                case Windows.System.VirtualKey.NumberPad1:
+                    AccionReinicarCuenta();
+                    break;
+                case Windows.System.VirtualKey.Number2:
+                case Windows.System.VirtualKey.NumberPad2:
+                    ClickTarjetaSuma();
+                    break;
+                case Windows.System.VirtualKey.Number3:
+                case Windows.System.VirtualKey.NumberPad3:
+                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    break;
+                case Windows.System.VirtualKey.Number4:
+                case Windows.System.VirtualKey.NumberPad4:
+                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    break;
+                case Windows.System.VirtualKey.Number5:
+                case Windows.System.VirtualKey.NumberPad5:
+                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    break;
+                case Windows.System.VirtualKey.Number6:
+                case Windows.System.VirtualKey.NumberPad6:
+                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    break;
+                case Windows.System.VirtualKey.Number7:
+                case Windows.System.VirtualKey.NumberPad7:
+                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    break;
+                case Windows.System.VirtualKey.Number8:
+                case Windows.System.VirtualKey.NumberPad8:
+                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    break;
+                case Windows.System.VirtualKey.Number9:
+                case Windows.System.VirtualKey.NumberPad9:
+                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    break;
+                case Windows.System.VirtualKey.Number0:
+                case Windows.System.VirtualKey.NumberPad0:
+                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    break;
+                case Windows.System.VirtualKey.J:
+                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    break;
+                case Windows.System.VirtualKey.Q:
+                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    break;
+                case Windows.System.VirtualKey.K:
+                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    break;
+                default:
+                    break;
+            }
+            
 
         }
 

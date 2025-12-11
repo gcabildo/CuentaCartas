@@ -28,6 +28,7 @@
                TextColor="White" />
 
             <Button Grid.Column="2"
+                    x:Name="btnAjuste"
                 BackgroundColor="Transparent"
                 ImageSource="engrane.png"
                 HeightRequest="45"
