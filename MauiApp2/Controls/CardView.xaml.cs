@@ -91,7 +91,10 @@ public partial class CardView : ContentView
 
     private void VibrarTelefono(long Milisegundos = 100)
     {
-        Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(Milisegundos));
+        if(OperatingSystem.IsAndroid())
+        {
+            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(Milisegundos));
+        }
     }
 
 }

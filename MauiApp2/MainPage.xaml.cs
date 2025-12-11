@@ -1,5 +1,4 @@
 ﻿
-using AndroidX.AppCompat.Widget;
 using MauiApp2.Controls;
 using static MauiApp2.Enumerables;
 
@@ -365,7 +364,10 @@ namespace MauiApp2
 
         private void VibrarTelefono(long Milisegundos = 100)
         {
-            Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(Milisegundos));
+            if (OperatingSystem.IsAndroid())
+            {
+                Vibration.Default.Vibrate(TimeSpan.FromMilliseconds(Milisegundos));
+            }
         }
 
         private void AccionAbrirAjustes(object sender, EventArgs e)
