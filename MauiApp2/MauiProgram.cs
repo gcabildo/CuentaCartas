@@ -42,20 +42,5 @@ namespace MauiApp2
             return builder.Build();
         }
 
-#if WINDOWS
-           
-
-            private static void MAUI_Windows_PreviewKeyUp(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)    
-            {
-                    
-                    var tecla = e.Key;
-                    System.Diagnostics.Debug.WriteLine($"Tecla presionada: {tecla}");
-
-
-
-             }
-#endif
-
-
     }
 }

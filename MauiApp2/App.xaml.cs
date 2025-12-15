@@ -62,9 +62,7 @@ namespace MauiApp2
 
 #if WINDOWS
         window.Width = 800;
-        window.Height = 600;
-
-        
+        window.Height = 300;
 #endif
 
             return window;

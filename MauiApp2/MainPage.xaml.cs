@@ -34,11 +34,15 @@ namespace MauiApp2
 #endif
         }
 
+
 #if WINDOWS
         public void ProcesaTecla(Windows.System.VirtualKey tecla)
         {
             switch (tecla)
             {
+                case Windows.System.VirtualKey.Add:
+                    ClickTarjetaSuma();
+                    break;
                 case Windows.System.VirtualKey.Number1:
                 case Windows.System.VirtualKey.NumberPad1:
                     ClickEnCarta(CodigoCarta._CartaA);
@@ -96,7 +100,7 @@ namespace MauiApp2
             }
 
         }
-#endif  
+#endif
 
         private void ClickEnCarta(CodigoCarta codigoCarta)
         {
