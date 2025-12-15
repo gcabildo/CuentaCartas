@@ -16,12 +16,21 @@ namespace MauiApp2
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            builder.Services.AddSingleton<MainPage>();
+            builder.Services.AddSingleton<IServicioDeTeclado, TecladoServicio>();
 
             Microsoft.Maui.Handlers.WindowHandler.Mapper.AppendToMapping(nameof(MainPage), (handler, view) =>
             {
+
+            
+                    var tecladoServicio =
+                        handler.MauiContext.Services.GetService<IServicioDeTeclado>();
 #if WINDOWS
-                var nativeWindow = handler.PlatformView;     
-                nativeWindow.Content.KeyUp += MAUI_Windows_PreviewKeyUp;
+
+                        var nativeWindow = handler.PlatformView;     
+                        nativeWindow.Content.KeyUp += (_, e) =>{
+                            tecladoServicio?.ProcesaTeclaPresionada(e.Key);
+                        };
 
 #endif
             });
@@ -41,11 +50,9 @@ namespace MauiApp2
                     
                     var tecla = e.Key;
                     System.Diagnostics.Debug.WriteLine($"Tecla presionada: {tecla}");
-                    if (Application.Current?.MainPage is MainPage mainPage)
-                    {
-                        mainPage.ProcesaTecla(tecla);
 
-                    }
+
+
              }
 #endif
 

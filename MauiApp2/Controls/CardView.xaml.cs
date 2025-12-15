@@ -55,6 +55,11 @@ public partial class CardView : ContentView
         InitializeComponent();
     }
 
+    public void ClickEnCartaExt(CardView cardView)
+    {
+        ClickEnCarta(this, null);
+    }
+
 
     private void ClickEnCarta(object sender, TappedEventArgs e)
     {
@@ -77,14 +82,14 @@ public partial class CardView : ContentView
 
         EtiquetaContador = contador.ToString();
 
-        Animacion(sender, e);
+        AnimacionCardView(sender); 
         VibrarTelefono();
         EventoDeConteo?.Invoke(valorCarta);
         EventoClickTarjeta_Delegado?.Invoke();
 
     }
 
-    private async void Animacion(object sender, TappedEventArgs e){
+    private async void AnimacionCardView(object sender){
         await ((ContentView)sender).ScaleTo(0.97, 80, Easing.CubicOut);
         await ((ContentView)sender).ScaleTo(1, 80, Easing.CubicIn);
     }

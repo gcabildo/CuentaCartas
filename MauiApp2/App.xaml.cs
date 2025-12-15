@@ -9,7 +9,7 @@ namespace MauiApp2
 
         public static int _CantidadCartasPorPalo { get { return 13; } }
         public static int _CantidadPalosPorMazo { get { return 4; } }
-        public static int _CantidadMazos;
+        public static int _CantidadMazos = 3;
         public static int _CantidadTotalPorCarta { get => _CantidadMazos * _CantidadPalosPorMazo;  }
 
         public static Dictionary<string, int> ArregloDeGuardado = new Dictionary<string, int>();
@@ -25,6 +25,7 @@ namespace MauiApp2
 
 
         }
+
 
         private void GuardaEstado()
         {
@@ -55,14 +56,34 @@ namespace MauiApp2
             }
         }
 
+        protected override Window CreateWindow(IActivationState activationState)
+        {
+            var window = base.CreateWindow(activationState);
+
+#if WINDOWS
+        window.Width = 800;
+        window.Height = 600;
+
+        
+#endif
+
+            return window;
+        }
+
         protected override void OnSleep()
         {
-            GuardaEstado();
+            if (OperatingSystem.IsAndroid())
+            {
+                GuardaEstado();
+            }
         }
 
         protected override void OnResume()
         {
-            RecuperaEstado();
+            if (OperatingSystem.IsAndroid())
+            {
+                RecuperaEstado();
+            }
         }
 
         

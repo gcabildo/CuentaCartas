@@ -11,12 +11,14 @@ namespace MauiApp2
         private List<CardView> listaCartas = new List<CardView>();
         private List<CardView> listaCartaBaja = new List<CardView>();
         private List<CardView> listaCartaAlta = new List<CardView>();
-        private Label EtiquetaGrupoBajas;
-        private Label EtiquetaGrupoAltas;
-        private VerticalStackLayout layOutAltas;
-        private VerticalStackLayout layOutBajas;
+        private Label EtiquetaGrupoBajas = null!;
+        private Label EtiquetaGrupoAltas = null!;
+        private VerticalStackLayout layOutAltas = null!;
+        private VerticalStackLayout layOutBajas = null!;
 
-        public MainPage()
+        private IServicioDeTeclado _tecladoServicio;
+
+        public MainPage(IServicioDeTeclado servicioTeclado)
         {
             InitializeComponent();
 
@@ -26,66 +28,84 @@ namespace MauiApp2
 
             ActualizaConteoTotal();
 
+#if WINDOWS
+            _tecladoServicio = servicioTeclado;
+            _tecladoServicio.EventoTeclaPresionada += ProcesaTecla;
+#endif
         }
 
-
+#if WINDOWS
         public void ProcesaTecla(Windows.System.VirtualKey tecla)
         {
             switch (tecla)
             {
                 case Windows.System.VirtualKey.Number1:
                 case Windows.System.VirtualKey.NumberPad1:
-                    AccionReinicarCuenta();
+                    ClickEnCarta(CodigoCarta._CartaA);
                     break;
                 case Windows.System.VirtualKey.Number2:
                 case Windows.System.VirtualKey.NumberPad2:
-                    ClickTarjetaSuma();
+                    ClickEnCarta(CodigoCarta._Carta2);
                     break;
                 case Windows.System.VirtualKey.Number3:
                 case Windows.System.VirtualKey.NumberPad3:
-                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    ClickEnCarta(CodigoCarta._Carta3);
                     break;
                 case Windows.System.VirtualKey.Number4:
                 case Windows.System.VirtualKey.NumberPad4:
-                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    ClickEnCarta(CodigoCarta._Carta4);
                     break;
                 case Windows.System.VirtualKey.Number5:
                 case Windows.System.VirtualKey.NumberPad5:
-                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    ClickEnCarta(CodigoCarta._Carta5);
                     break;
                 case Windows.System.VirtualKey.Number6:
                 case Windows.System.VirtualKey.NumberPad6:
-                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    ClickEnCarta(CodigoCarta._Carta6);
                     break;
                 case Windows.System.VirtualKey.Number7:
                 case Windows.System.VirtualKey.NumberPad7:
-                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    ClickEnCarta(CodigoCarta._Carta7);
                     break;
                 case Windows.System.VirtualKey.Number8:
                 case Windows.System.VirtualKey.NumberPad8:
-                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    ClickEnCarta(CodigoCarta._Carta8);
                     break;
                 case Windows.System.VirtualKey.Number9:
                 case Windows.System.VirtualKey.NumberPad9:
-                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    ClickEnCarta(CodigoCarta._Carta9);
                     break;
                 case Windows.System.VirtualKey.Number0:
                 case Windows.System.VirtualKey.NumberPad0:
-                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    ClickEnCarta(CodigoCarta._Carta10);
                     break;
+                case Windows.System.VirtualKey.Divide:
                 case Windows.System.VirtualKey.J:
-                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    ClickEnCarta(CodigoCarta._CartaJ);
                     break;
+                case Windows.System.VirtualKey.Multiply:
                 case Windows.System.VirtualKey.Q:
-                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    ClickEnCarta(CodigoCarta._CartaQ);
                     break;
+                case Windows.System.VirtualKey.Subtract:
                 case Windows.System.VirtualKey.K:
-                    AccionAbrirAjustes(this, EventArgs.Empty);
+                    ClickEnCarta(CodigoCarta._CartaK);
                     break;
                 default:
                     break;
             }
-            
+
+        }
+#endif  
+
+        private void ClickEnCarta(CodigoCarta codigoCarta)
+        {
+            var cardView = listaCartas.FirstOrDefault(c => c.AutomationId == codigoCarta.ToString());
+
+            if(cardView != null)
+            {
+                cardView.ClickEnCartaExt(cardView);
+            }
 
         }
 
@@ -395,7 +415,6 @@ namespace MauiApp2
             return $"{porcentaje}%";
         }
 
-
         private void ReiniciarPreferenciasDeCartas()
         {
             App.ArregloDeGuardado = new Dictionary<string, int>();
@@ -467,6 +486,14 @@ namespace MauiApp2
 
             lblCantidadMazos_Modal.Text = (++cantidadActual).ToString();
         }
+
+#if WINDOWS
+
+        public void ProcesaTeclaPresionada(Windows.System.VirtualKey tecla)
+        {
+            this.ProcesaTecla(tecla);
+        }
+#endif
     }
 
 }
