@@ -536,7 +536,9 @@ namespace MauiApp2
         private void RepintaHistorialCartas(CodigoCarta codigoCarta)
         {
             string nombreCarta = codigoCarta.ToString().Replace("_Carta", "");
-            lblHistorial.Text = $"{nombreCarta}, {lblHistorial.Text}";
+            string separardor = (lblHistorial.Text == "") ? "" : ", ";
+
+            lblHistorial.Text = $"{nombreCarta}{separardor} {lblHistorial.Text}";
         }
         private void ReiniciaHistorialCartas()
         {
