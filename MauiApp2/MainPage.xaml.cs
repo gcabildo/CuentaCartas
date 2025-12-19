@@ -8,6 +8,7 @@ namespace MauiApp2
     public partial class MainPage : ContentPage
     {
         private static bool CartaSumaActivada { get; set; } = false;
+        public static int ConteoClasico { get; set; } = 0;
         private List<CardView> listaCartas = new List<CardView>();
         private List<CardView> listaCartaBaja = new List<CardView>();
         private List<CardView> listaCartaAlta = new List<CardView>();
@@ -17,7 +18,6 @@ namespace MauiApp2
         private VerticalStackLayout layOutBajas = null!;
 
         private IServicioDeTeclado _tecladoServicio;
-
         public MainPage(IServicioDeTeclado servicioTeclado)
         {
             InitializeComponent();
@@ -205,13 +205,17 @@ namespace MauiApp2
                     RepintaPorcentajeEnTarjetasDelegado();
                 };
 
+                cartaNueva.EventoClickConteoClasico_Delegado += (codigoCarga) => {
+                    ProcesaConteoClasico_delegado(codigoCarga);
+                };
+
                 listaCartas.Add(cartaNueva);
 
                 Enum.TryParse<CodigoCarta>(itemArreglo.Key, out CodigoCarta enumCodigoCarta);
                 int valorCodigoCarta = (int)enumCodigoCarta;
 
                 //Agrego a Grupo de cartas bajas
-                if(valorCodigoCarta >= 2 && valorCodigoCarta <= 5)
+                if(valorCodigoCarta >= (int)GrupoCartaBaja.Inicio && valorCodigoCarta <= (int)GrupoCartaBaja.Fin)
                 {
                     if (!Contenedor_FlexLayout.Children.Any(c => c.AutomationId == layOutBajas.AutomationId))
                         Contenedor_FlexLayout.Add(layOutBajas);
@@ -220,7 +224,7 @@ namespace MauiApp2
                     listaCartaBaja.Add(cartaNueva);
                 }
                 //Agrego a Grupo de cartas Altas
-                else if (valorCodigoCarta >= 10 && valorCodigoCarta <= 13)
+                else if (valorCodigoCarta >= (int)GrupoCartaAlta.Inicio && valorCodigoCarta <= (int)GrupoCartaAlta.Fin)
                 {
                     if (!Contenedor_FlexLayout.Children.Any(c => c.AutomationId == layOutAltas.AutomationId))
                         Contenedor_FlexLayout.Add(layOutAltas);
@@ -246,7 +250,7 @@ namespace MauiApp2
             if (conteo > 0)
             {
                 anuncio = "+ 1";
-                colorTexto = Colors.Green;
+                colorTexto = Colors.LightGreen;
             }
             else
             {
@@ -489,6 +493,42 @@ namespace MauiApp2
                 return;
 
             lblCantidadMazos_Modal.Text = (++cantidadActual).ToString();
+        }
+
+        public void ProcesaConteoClasico_delegado(CodigoCarta codigoCarta)
+        {
+            int valorCarta = (int)codigoCarta;
+
+            if(valorCarta >= (int)GrupoCartaBaja.Inicio && valorCarta <= (int)GrupoCartaBaja.Fin)
+            {
+                // Carta Baja
+                ConteoClasico += 1;
+            }
+            else if (valorCarta >= (int)GrupoCartaAlta.Inicio && valorCarta <= (int)GrupoCartaAlta.Fin)
+            {
+                // Carta Alta
+                ConteoClasico -= 1;
+            }
+
+            RepintaConteoClasico();
+        }
+
+        private void RepintaConteoClasico()
+        {
+            if(ConteoClasico > 0)
+            {
+                lblConteoClasico.TextColor = Colors.LightGreen;
+            }
+            else if(ConteoClasico < 0)
+            {
+                lblConteoClasico.TextColor = Colors.Red;
+            }
+            else
+            {
+                lblConteoClasico.TextColor = Colors.White;
+            }
+
+            lblConteoClasico.Text = ConteoClasico.ToString();
         }
 
 #if WINDOWS

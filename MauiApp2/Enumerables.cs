@@ -38,5 +38,17 @@ namespace MauiApp2
             _CartaQ = 12,
             _CartaK = 13,
         }
+
+        public enum GrupoCartaBaja
+        {
+            Inicio = 2,
+            Fin = 5
+        }
+        public enum GrupoCartaAlta
+        {
+            Inicio = 10,
+            Fin = 13
+        }
+
     }
 }

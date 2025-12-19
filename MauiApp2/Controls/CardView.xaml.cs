@@ -1,10 +1,13 @@
-﻿namespace MauiApp2.Controls;
+﻿using static MauiApp2.Enumerables;
+
+namespace MauiApp2.Controls;
 
 public partial class CardView : ContentView
 {
     private int contador = 0;
     public event Action<int>? EventoDeConteo;
     public event Action? EventoClickTarjeta_Delegado;
+    public event Action<CodigoCarta>? EventoClickConteoClasico_Delegado;
 
     public static readonly BindableProperty NumeroProperty =
         BindableProperty.Create(nameof(Numero), typeof(string), typeof(CardView), "", propertyChanged: OnNumeroChanged);
@@ -41,7 +44,7 @@ public partial class CardView : ContentView
 
     private string IdentificadorControl
     {
-        get => this.StyleId;
+        get => this.AutomationId;
     }
 
     private static void OnNumeroChanged(BindableObject bindable, object oldVal, object newVal)
@@ -80,12 +83,16 @@ public partial class CardView : ContentView
         contador += valorCarta;
         App.ArregloDeGuardado[IdentificadorControl] = contador;
 
+        CodigoCarta codigoCarta = (CodigoCarta)Enum.Parse(typeof(CodigoCarta),IdentificadorControl);
+
         EtiquetaContador = contador.ToString();
+
 
         AnimacionCardView(sender); 
         VibrarTelefono();
         EventoDeConteo?.Invoke(valorCarta);
         EventoClickTarjeta_Delegado?.Invoke();
+        EventoClickConteoClasico_Delegado?.Invoke(codigoCarta);
 
     }
 
