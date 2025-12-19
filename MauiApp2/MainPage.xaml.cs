@@ -449,6 +449,8 @@ namespace MauiApp2
             ReiniciaHistorialCartas();
             RepintaConteoEnTarjetas();
             ConteoTotalDelegado();
+            ReiniciaConteoClasico();
+            RepintaConteoClasico();
             VibrarTelefono(200);
         }
 
@@ -551,6 +553,11 @@ namespace MauiApp2
         private void ReiniciaHistorialCartas()
         {
             lblHistorial.Text = "";
+        }
+
+        private void ReiniciaConteoClasico()
+        {
+            ConteoClasico = 0;
         }
 
 #if WINDOWS
