@@ -250,7 +250,7 @@ namespace MauiApp2
             if (conteo > 0)
             {
                 anuncio = "+ 1";
-                colorTexto = Colors.LightGreen;
+                colorTexto = Colors.Lime;
             }
             else
             {
@@ -446,6 +446,7 @@ namespace MauiApp2
         private void AccionReinicarCuenta()
         {
             ReiniciarPreferenciasDeCartas();
+            ReiniciaHistorialCartas();
             RepintaConteoEnTarjetas();
             ConteoTotalDelegado();
             VibrarTelefono(200);
@@ -511,6 +512,7 @@ namespace MauiApp2
             }
 
             RepintaConteoClasico();
+            RepintaHistorialCartas(codigoCarta);
         }
 
         private void RepintaConteoClasico()
@@ -529,6 +531,16 @@ namespace MauiApp2
             }
 
             lblConteoClasico.Text = ConteoClasico.ToString();
+        }
+
+        private void RepintaHistorialCartas(CodigoCarta codigoCarta)
+        {
+            string nombreCarta = codigoCarta.ToString().Replace("_Carta", "");
+            lblHistorial.Text = $"{nombreCarta}, {lblHistorial.Text}";
+        }
+        private void ReiniciaHistorialCartas()
+        {
+            lblHistorial.Text = "";
         }
 
 #if WINDOWS

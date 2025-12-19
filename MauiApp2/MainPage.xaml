@@ -70,6 +70,15 @@
                     </FlexLayout>
                 </ScrollView>
             </VerticalStackLayout>
+
+            <Label 
+               Text=""
+                x:Name="lblHistorial"
+               HorizontalOptions="Start"
+               VerticalOptions="Center"
+                   FontAttributes="Bold"
+                FontSize="16"
+               TextColor="White" />
             
 
             <Label x:Name="lblFeedback"
