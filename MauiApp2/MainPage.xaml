@@ -78,6 +78,7 @@
                VerticalOptions="Center"
                    FontAttributes="Bold"
                 FontSize="16"
+                Padding="1"
                TextColor="White" />
             
 
