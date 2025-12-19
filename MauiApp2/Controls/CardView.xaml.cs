@@ -97,8 +97,20 @@ public partial class CardView : ContentView
     }
 
     private async void AnimacionCardView(object sender){
+        var tarjeta = (ContentView)sender;
+        var borde = (Border)tarjeta.FindByName("BordoTarjeta");
+        borde.BackgroundColor = Colors.Gray;
+        borde.Stroke = Colors.LightBlue;
+        borde.StrokeThickness = 5;
+
         await ((ContentView)sender).ScaleTo(0.97, 80, Easing.CubicOut);
         await ((ContentView)sender).ScaleTo(1, 80, Easing.CubicIn);
+
+
+        borde.BackgroundColor = Colors.White;
+        borde.Stroke = Colors.Black;
+        borde.StrokeThickness = 1;
+
     }
 
     private void VibrarTelefono(long Milisegundos = 100)

@@ -521,7 +521,7 @@ namespace MauiApp2
             }
             else if(ConteoClasico < 0)
             {
-                lblConteoClasico.TextColor = Colors.Red;
+                lblConteoClasico.TextColor = Colors.OrangeRed;
             }
             else
             {
